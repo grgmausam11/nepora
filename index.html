@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box;margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 body{background:#030a07;color:#f3efe4}
-.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:28px 20px 104px;background:radial-gradient(120% 60% at 50% -10%,#123524 0%,#071a12 45%,#030a07 100%)}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:28px 20px 178px;background:radial-gradient(120% 60% at 50% -10%,#123524 0%,#071a12 45%,#030a07 100%)}
 .logo{font-family:Georgia,"Times New Roman",serif;font-size:40px;font-weight:500;letter-spacing:.34em;background:linear-gradient(100deg,#8a6d2f,#e9d28a 45%,#b8912f 70%,#f4e3a1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag{letter-spacing:.42em;font-size:9px;color:#9db3a2;margin:6px 0 16px;text-transform:uppercase}
 .card{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(212,175,55,.22);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
@@ -55,8 +55,9 @@ h2 .ic,h3 .ic{color:#e9d28a}
 .stat:first-child{border-top:3px solid #2dd4bf}.stat:last-child{border-top:3px solid #d4af37}
 .up{color:#34d399}.down{color:#fb7185}
 
-#chatfab{position:fixed;right:18px;bottom:96px;z-index:20;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#a8842c,#e9d28a);color:#171204;box-shadow:0 16px 36px rgba(0,0,0,.55);display:grid;place-items:center}
-#chatfab .ic{width:27px;height:27px;margin:0}
+#chatfab{position:fixed;right:16px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:20;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#a8842c,#e9d28a);color:#171204;box-shadow:0 10px 24px rgba(0,0,0,.35);display:grid;place-items:center;opacity:.72;transition:opacity .25s ease,transform .25s ease}
+#chatfab:hover,#chatfab:focus-visible,#chatfab:active{opacity:1;transform:scale(1.06)}
+#chatfab .ic{width:24px;height:24px;margin:0}
 #chatpanel{position:fixed;inset:0;z-index:30;background:rgba(2,8,5,.72);backdrop-filter:blur(6px);display:none}
 #chatbox{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);height:min(86vh,760px);background:linear-gradient(180deg,#0a2015,#04100b);border:1px solid rgba(212,175,55,.35);border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden}
 #chathead{padding:16px 18px;border-bottom:1px solid rgba(212,175,55,.22);display:flex;justify-content:space-between;align-items:center}
