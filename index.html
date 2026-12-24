@@ -155,6 +155,9 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <input id="aname" placeholder="Your name (for new account)">
 <input id="aemail" type="email" placeholder="Email">
 <input id="apass" type="password" placeholder="Password">
+<button class="ghost" onclick="socialLogin('google')" style="background:#fff;color:#1f1f1f;border-color:#ddd"><b style="color:#4285f4">G</b>&nbsp; Continue with Google</button>
+<button class="ghost" onclick="socialLogin('facebook')" style="background:#1877f2;color:#fff;border-color:#1877f2"><b>f</b>&nbsp; Continue with Facebook</button>
+<p class="small" style="text-align:center;margin:10px 0 2px">— or with email —</p>
 <button class="gold" onclick="signup()">Create free account</button>
 <button class="ghost" onclick="login()">Sign in</button>
 <button class="ghost" onclick="demo()"><svg class="ic"><use href="#i-play"/></svg>Try demo instantly</button>
@@ -351,6 +354,18 @@ if(!n||!e.includes('@')||p.length<4)return toast('Enter name, valid email, passw
 const u=users();if(u[e])return toast('Account exists — sign in');u[e]={name:n,pass:await hashPw(p)};saveUsers(u);start({name:n,email:e});toast('Welcome to NEPORA ')}
 async function login(){const e=$('aemail').value.trim().toLowerCase(),p=$('apass').value,u=users();
 if(!u[e]||(u[e].pass!==await hashPw(p)&&u[e].pass!==p))return toast('Wrong email or password');start({name:u[e].name,email:e})}
+const FIREBASE_CONFIG=null;/* Mausam: paste free Firebase config here */
+async function socialLogin(provider){
+ if(!FIREBASE_CONFIG){toast(provider==='google'?'Google sign-in setup pending — 5 min free setup needed':'Facebook sign-in setup pending — 5 min free setup needed');return}
+ try{
+  if(!window.firebase){await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js')}
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  const p=provider==='google'?new firebase.auth.GoogleAuthProvider():new firebase.auth.FacebookAuthProvider();
+  const r=await firebase.auth().signInWithPopup(p);
+  start({name:r.user.displayName||'NEPORA User',email:r.user.email||provider+'@nepora.app'});
+  toast('Welcome, '+(r.user.displayName||'friend'));
+ }catch(e){toast('Sign-in cancelled or blocked. Try email/demo.')}}
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
 function demo(){start({name:'Demo User',email:'demo@nepora.app'})}
 function start(u){user=u;localStorage.setItem('nepora_session',JSON.stringify(u));loadState();
 $('auth').classList.add('hidden');$('app').classList.remove('hidden');$('chatfab').classList.remove('hidden');initChat();
@@ -796,7 +811,7 @@ const NE={
 'Start investing with reasons, not rumours.':'हल्ला होइन, कारणसहित लगानी सुरु गर्नुहोस्।',
 'See higher-probability stocks for Investment and Trading — with why, risk, and proof shown. Never guaranteed profit.':'लगानी र ट्रेडिङका लागि बढी सम्भावना भएका सेयर हेर्नुहोस् — किन, जोखिम र प्रमाणसहित। नाफा कहिल्यै ग्यारेन्टी हुँदैन।',
 'Your name (for new account)':'तपाईंको नाम (नयाँ खाताका लागि)','Email':'इमेल','Password':'पासवर्ड',
-'Create free account':'नि:शुल्क खाता बनाउनुहोस्','Sign in':'साइन इन','Try demo instantly':'डेमो तुरुन्त हेर्नुहोस्',
+'Create free account':'नि:शुल्क खाता बनाउनुहोस्','Sign in':'साइन इन','Try demo instantly':'डेमो तुरुन्त हेर्नुहोस्','Continue with Google':'Google बाट जारी राख्नुहोस्','Continue with Facebook':'Facebook बाट जारी राख्नुहोस्',
 'Namaste,':'नमस्ते,','NEPSE Index':'नेप्से सूचकांक','Paper portfolio':'अभ्यास पोर्टफोलियो','Practice money':'अभ्यास रकम',
 'Market updates':'बजार अपडेट','Refresh real data':'वास्तविक डेटा ताजा गर्नुहोस्','Stock news':'सेयर समाचार',
 'Sample news for design review — real news feed connects with live data.':'समाचार फिड वास्तविक डेटासँग जोडिएको छ।',
