@@ -120,6 +120,13 @@ html[data-theme="light"] .up{color:#0a8a4d}html[data-theme="light"] .down{color:
 .acc.open .acc-body{max-height:1200px}
 .acc-body .card{margin:0;border-radius:0 0 24px 24px;border-top:0}
 html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fbf6ea);border-color:rgba(168,132,44,.28);box-shadow:0 12px 28px rgba(90,70,25,.1)}
+.authcard h2{margin-top:2px}.socialbtn{width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:14px;font-size:15px;margin-top:12px}
+.socialbtn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}.socialbtn.facebook{background:#1877f2;color:#fff;border:1px solid #1877f2}
+.gmark{font-family:Georgia,serif;font-size:22px;font-weight:700;color:#4285f4;line-height:1}.fmark{font-family:Georgia,serif;font-size:24px;font-weight:700;line-height:1}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0 8px;color:#9db3a2;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:rgba(212,175,55,.25)}
+.authmain{height:52px;margin-top:10px}.demobtn{width:100%;background:none;color:#e9d28a;padding:13px;font-size:14px}
+.authnote{margin-top:8px;text-align:center}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
@@ -149,19 +156,19 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 
 <!-- AUTH -->
 <section id="auth">
-<div class="card"><h2>Start investing with reasons, not rumours.</h2>
+<div class="card authcard"><h2>Start investing with reasons, not rumours.</h2>
 <p class="small">See higher-probability stocks for Investment and Trading — with why, risk, and proof shown. Never guaranteed profit.</p>
 <p class="small"><b>Free forever for everyone — no subscription, no hidden charges.</b></p>
+<button class="socialbtn google" onclick="socialLogin('google')"><span class="gmark">G</span>Continue with Google</button>
+<button class="socialbtn facebook" onclick="socialLogin('facebook')"><span class="fmark">f</span>Continue with Facebook</button>
+<div class="divider"><span>or with email</span></div>
 <input id="aname" placeholder="Your name (for new account)">
 <input id="aemail" type="email" placeholder="Email">
 <input id="apass" type="password" placeholder="Password">
-<button class="ghost" onclick="socialLogin('google')" style="background:#fff;color:#1f1f1f;border-color:#ddd"><b style="color:#4285f4">G</b>&nbsp; Continue with Google</button>
-<button class="ghost" onclick="socialLogin('facebook')" style="background:#1877f2;color:#fff;border-color:#1877f2"><b>f</b>&nbsp; Continue with Facebook</button>
-<p class="small" style="text-align:center;margin:10px 0 2px">— or with email —</p>
-<button class="gold" onclick="signup()">Create free account</button>
-<button class="ghost" onclick="login()">Sign in</button>
-<button class="ghost" onclick="demo()"><svg class="ic"><use href="#i-play"/></svg>Try demo instantly</button>
-<p class="small" style="margin-top:10px">Beta: account saved on this device only (cloud accounts coming). Educational analysis only. Not financial advice. Buy/sell through your own broker TMS / MeroShare.</p></div>
+<button class="gold authmain" onclick="login()">Sign in</button>
+<button class="ghost authmain" onclick="signup()">Create free account</button>
+<button class="demobtn" onclick="demo()">Try demo instantly — no sign-up</button>
+<p class="small authnote">Beta: account saved on this device only (cloud accounts coming). Educational analysis only. Not financial advice. Buy/sell through your own broker TMS / MeroShare.</p></div>
 <div style="text-align:center;margin-top:16px">
 <div class="langseg" role="group" aria-label="Language / भाषा">
 <button id="lang-en" onclick="setLang('en')">English</button><button id="lang-ne" onclick="setLang('ne')">नेपाली</button>
