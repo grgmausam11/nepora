@@ -228,7 +228,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <div class="row"><span>Holdings value</span><b id="hval"></b></div>
 <div class="row"><span>Total</span><b id="total"></b></div>
 <button class="ghost" onclick="resetPaper()">Reset practice account</button></div>
-<button class="gold" onclick="go('ideas')">Buy practice shares now — open Ideas</button><p class="small" style="margin:8px 2px">Tap a stock, enter quantity, tap Buy practice. Come back here to see holdings and profit/loss.</p><h3>Your holdings</h3><div id="holdings"></div>
+<div id="paperstats" class="grid"></div><h3>Quick buy — Top Trading today</h3><div id="quickbuy"></div><button class="gold" onclick="go('ideas')">See all Top 30 Ideas</button><p class="small" style="margin:8px 2px">Tap a stock, enter quantity, tap Buy practice. Come back here to see holdings and profit/loss.</p><h3>Your holdings</h3><div id="holdings"></div>
 <h3>History</h3><div id="history"></div></div>
 
 <div id="view-learn" class="hidden"><h2><svg class="ic"><use href="#i-book"/></svg>Learn in 2 minutes</h2>
@@ -476,16 +476,35 @@ state.history.unshift({t:new Date().toLocaleString(),side,sym,q,price:s.p});save
 toast((side==='buy'?'Bought ':'Sold ')+q+' '+sym+' @ Rs '+s.p+' (practice)')}
 function portfolio(){let hv=0;for(const[sym,h]of Object.entries(state.holdings)){const s=STOCKS.find(x=>x.s===sym);if(s)hv+=h.qty*s.p}
 return{hv,total:state.cash+hv}}
+function quickBuy(sym){const s=STOCKS.find(x=>x.s===sym);const q=Math.max(1,Math.floor(10000/s.p));
+const cost=q*s.p;if(cost>state.cash)return toast('Not enough practice cash');
+const h=state.holdings[sym]||{qty:0,avg:0};state.cash-=cost;h.avg=(h.avg*h.qty+cost)/(h.qty+q);h.qty+=q;state.holdings[sym]=h;
+state.history.unshift({t:new Date().toLocaleString(),side:'buy',sym,q,price:s.p});saveState();renderPaper();
+toast('Bought '+q+' '+sym+' @ Rs '+s.p+' (practice, ~Rs 10,000)')}
+function sellAll(sym){const h=state.holdings[sym];if(!h)return;const s=STOCKS.find(x=>x.s===sym);
+const proceeds=h.qty*s.p,pl=(s.p-h.avg)*h.qty;state.cash+=proceeds;
+state.history.unshift({t:new Date().toLocaleString(),side:'sell',sym,q:h.qty,price:s.p,pl:Math.round(pl)});
+delete state.holdings[sym];saveState();renderPaper();toast('Sold all '+sym+' · P/L '+(pl>=0?'+':'')+fmt(pl))}
 function renderPaper(){if(!state)return;const{hv,total}=portfolio();
 $('cash').textContent=fmt(state.cash);$('hval').textContent=fmt(hv);$('total').textContent=fmt(total);
-$('pvalue').textContent=fmt(total);const pl=total-100000;
+$('pvalue').textContent=fmt(total);const pl=total-100000,plp=pl/1000;
 $('ppl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)} practice P/L</span>`;
 const hs=Object.entries(state.holdings);
-$('holdings').innerHTML=hs.length?hs.map(([sym,h])=>{const s=STOCKS.find(x=>x.s===sym),pl=(s.p-h.avg)*h.qty;
-return`<div class="stock" onclick="detail('${sym}')"><div class="grow"><div class="name">${s.n}</div>
-<div class="muted">${h.qty} shares · avg Rs ${h.avg.toFixed(0)} · now Rs ${s.p}</div></div>
-<b class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)}</b></div>`}).join(''):'<div class="card small">No holdings yet. Open a stock and tap Buy practice.</div>';
-$('history').innerHTML=state.history.length?state.history.slice(0,10).map(h=>`<div class="row"><span>${h.side.toUpperCase()} ${h.q} ${h.sym} @ Rs ${h.price}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No practice trades yet.</p>'}
+const invested=hs.reduce((a,[sym,h])=>a+h.qty*h.avg,0);
+const wins=state.history.filter(h=>h.side==='sell'&&h.pl>0).length,losses=state.history.filter(h=>h.side==='sell'&&h.pl<0).length;
+$('paperstats').innerHTML=
+`<div class="stat"><span>Total return</span><b class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${plp.toFixed(2)}%</b><small>${pl>=0?'+':''}${fmt(pl)} on Rs 1,00,000</small></div>`+
+`<div class="stat"><span>Invested</span><b>${fmt(invested)}</b><small>${hs.length} stock(s) · cash ${total?Math.round(state.cash/total*100):100}%</small></div>`+
+`<div class="stat"><span>Closed trades</span><b>${wins}W · ${losses}L</b><small>${state.history.length} total trades</small></div>`+
+`<div class="stat"><span>Lesson</span><b>${hs.length>=5?'Diversified':hs.length?'Building':'Start small'}</b><small>Max 10-20% in one stock</small></div>`;
+const top=[...STOCKS].sort((a,b)=>b.trd-a.trd).slice(0,5);
+$('quickbuy').innerHTML=top.map((x,i)=>`<div class="stock"><div class="score">${x.trd}</div><div class="grow" onclick="detail('${x.s}')"><div class="name">#${i+1} ${x.n}</div><div class="muted">${x.s} · Rs ${x.p} · <span class="${x.ch>=0?'up':'down'}">${x.ch>=0?'+':''}${x.ch}% today</span></div></div><button class="ghost" style="width:auto;padding:8px 12px" onclick="quickBuy('${x.s}')">Buy ~10k</button></div>`).join('');
+$('holdings').innerHTML=hs.length?hs.map(([sym,h])=>{const s=STOCKS.find(x=>x.s===sym);if(!s)return'';const pl2=(s.p-h.avg)*h.qty,pp=h.avg?((s.p-h.avg)/h.avg*100):0,alloc=hv?Math.round(h.qty*s.p/hv*100):0;
+return`<div class="stock"><div class="grow" onclick="detail('${sym}')"><div class="name">${s.n}</div>
+<div class="muted">${h.qty} shares · avg Rs ${h.avg.toFixed(0)} · now Rs ${s.p} · ${alloc}% of holdings</div>
+<div class="muted">Value ${fmt(h.qty*s.p)}</div></div>
+<div style="text-align:right"><b class="${pl2>=0?'up':'down'}">${pl2>=0?'+':''}${fmt(pl2)} (${pp>=0?'+':''}${pp.toFixed(1)}%)</b><br><button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellAll('${sym}')">Sell all</button></div></div>`}).join(''):'<div class="card small">No holdings yet. Use Quick buy above or open a stock and tap Buy practice.</div>';
+$('history').innerHTML=state.history.length?state.history.slice(0,15).map(h=>`<div class="row"><span><b class="${h.side==='buy'?'up':'down'}">${h.side.toUpperCase()}</b> ${h.q} ${h.sym} @ Rs ${h.price}${h.pl!==undefined?' · P/L '+(h.pl>=0?'+':'')+fmt(h.pl):''}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No practice trades yet.</p>'}
 function resetPaper(){state.cash=100000;state.holdings={};state.history=[];saveState();renderPaper();toast('Practice account reset to Rs 1,00,000')}
 function renderWatch(){const q=($('wq')?$('wq').value:'').toLowerCase();
 const list=STOCKS.filter(x=>x.n.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q));
