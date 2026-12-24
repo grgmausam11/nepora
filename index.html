@@ -178,7 +178,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 </div>
 <h2><svg class="ic"><use href="#i-trend"/></svg>Market updates</h2>
 <button class="ghost" onclick="refreshData()">Refresh real data</button><p class="small" id="refreshnote"></p>
-<div id="movers"></div>
+<div id="dailybrief"></div><div id="movers"></div>
 <h2><svg class="ic"><use href="#i-spark"/></svg>Stock news</h2>
 <p class="small">Sample news for design review — real news feed connects with live data.</p>
 <div id="news"></div>
@@ -201,7 +201,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <p class="small">List the stocks you own — units and buy price — and see your total valuation, profit/loss and allocation. Saved in your account on this device.</p>
 <h3><svg class="ic"><use href="#i-star"/></svg>Wishlist</h3><div id="watchlist"></div>
 <h3><svg class="ic"><use href="#i-bell"/></svg>Price alerts</h3><div id="alerts"></div>
-<h3><svg class="ic"><use href="#i-wallet"/></svg>Portfolio</h3>
+<div id="doctor"></div><h3><svg class="ic"><use href="#i-wallet"/></svg>Portfolio</h3>
 <div class="grid" style="margin-top:12px">
 <div class="stat"><div class="muted">Total valuation</div><b id="my-total">Rs 0</b><div class="muted" id="my-count">0 stocks</div></div>
 <div class="stat"><div class="muted">Total profit / loss</div><b id="my-pl">Rs 0</b><div class="muted" id="my-invested">Invested Rs 0</div></div>
@@ -545,7 +545,18 @@ let NEWS=[
 {t:'Insurance companies announce dividend proposals for AGM season',src:'Company news · sample',time:'Today, 11:05 AM',sym:'EVRT'},
 {t:'Microfinance rally continues — analysts warn on valuation',src:'Analysis · sample',time:'Yesterday, 4:40 PM',sym:'MICR'},
 {t:'Tourism arrivals rise, hotel stocks in focus',src:'Sector news · sample',time:'Yesterday, 2:15 PM',sym:'HOTL'}];
-function renderHome(){const sorted=[...STOCKS].sort((a,b)=>b.chg-a.chg);
+function renderHome(){const adv=STOCKS.filter(x=>x.chg>0).length,dec=STOCKS.filter(x=>x.chg<0).length;
+const mood=adv>dec*1.3?'Positive — more stocks rising than falling':dec>adv*1.3?'Cautious — more stocks falling than rising':'Mixed — market is undecided';
+const topInv=[...STOCKS].sort((a,b)=>b.inv-a.inv)[0],topTrd=[...STOCKS].sort((a,b)=>b.trd-a.trd)[0];
+const mine=(state&&state.myStocks||[]).map(m=>STOCKS.find(x=>x.s===m.sym)).filter(Boolean);
+const weak=mine.filter(x=>x.inv<50);
+$('dailybrief').innerHTML=`<div class="card"><h3 style="margin-top:0">Your 60-second brief</h3>
+<div class="row"><span>Market mood</span><b>${mood}</b></div>
+<div class="row"><span>Best investment idea</span><b onclick="detail('${topInv.s}',true)" style="cursor:pointer">${topInv.s} · ${topInv.inv}/100</b></div>
+<div class="row"><span>Best trading idea</span><b onclick="detail('${topTrd.s}',true)" style="cursor:pointer">${topTrd.s} · ${topTrd.trd}/100</b></div>
+<div class="row"><span>Your action today</span><b>${weak.length?'Review weak holding: '+weak[0].s:'No urgent action — doing nothing is also a decision'}</b></div>
+<p class="small">Busy? Read only this card. Tap an idea to see why + risk before any decision.</p></div>`;
+const sorted=[...STOCKS].sort((a,b)=>b.chg-a.chg);
 const card=x=>`<div class="stock" onclick="detail('${x.s}')"><div class="grow"><div class="name">${x.n}</div>
 <div class="muted">${x.s} · ${x.sec}</div></div><div style="text-align:right"><b>Rs ${x.p}</b>
 <div class="${x.chg>=0?'up':'down'}">${x.chg>=0?'+':''}${x.chg.toFixed(1)}%</div></div></div>`;
@@ -660,6 +671,21 @@ const expDiv=list.reduce((a,m)=>{const st=STOCKS.find(x=>x.s===m.sym);return a+(
 $('my-total').textContent=fmt(total);$('my-count').textContent=list.length+' stock'+(list.length===1?'':'s')+' · '+list.reduce((a,m)=>a+m.units,0)+' units';
 $('my-pl').innerHTML='<span class="'+(pl>=0?'up':'down')+'">'+(pl>=0?'+':'')+fmt(pl)+'</span>';
 $('my-invested').textContent='Invested '+fmt(invested)+(invested?' · '+(pl/invested*100).toFixed(1)+'%':'')+(expDiv?' · Expected cash dividend ~'+fmt(expDiv)+'/yr if last repeats':'');
+const matched=list.map(m=>({m,st:STOCKS.find(x=>x.s===m.sym)})).filter(x=>x.st);
+const maxAlloc=list.length&&total?Math.max(...list.map(m=>m.units*myPrice(m)/total*100)):0;
+const avgInv=matched.length?Math.round(matched.reduce((a,x)=>a+x.st.inv,0)/matched.length):0;
+let health=list.length?Math.round(clamp(avgInv*0.6+(list.length>=5?25:list.length*5)+(maxAlloc<=35?15:maxAlloc<=55?8:0),0,100)):0;
+$('doctor').innerHTML=list.length?`<div class="card"><h3 style="margin-top:0">Portfolio Doctor</h3>
+<div class="row"><span>Health score</span><b>${health}/100 ${health>=70?'· Healthy':health>=50?'· Okay, improve slowly':'· Needs attention'}</b></div>
+<div class="row"><span>Biggest holding</span><b>${maxAlloc.toFixed(0)}% ${maxAlloc>40?'— too concentrated, consider spreading':'— concentration okay'}</b></div>
+<div class="row"><span>Average company strength</span><b>${avgInv}/100</b></div>
+<p class="small">${list.length<5?'Tip: 5-10 good companies across sectors is safer than 1-2.':'Tip: review weak scores monthly, not daily. Panic is the enemy.'}</p></div>`
+:`<div class="card"><h3 style="margin-top:0">Beginner Yatra — start in order</h3>
+<div class="row"><span>1. Bank + mobile banking</span><b>Money</b></div>
+<div class="row"><span>2. Demat account (BOID)</span><b>Share locker</b></div>
+<div class="row"><span>3. MeroShare + CRN</span><b>IPO apply</b></div>
+<div class="row"><span>4. TMS broker account</span><b>Buy/sell listed</b></div>
+<p class="small">Renew Demat/MeroShare every year (Rs 150). After selling, approve EDIS in MeroShare. Never share passwords.</p></div>`;
 $('my-list').innerHTML=list.length?list.map((m,i)=>{const cur=myPrice(m),val=m.units*cur,inv=m.units*m.buy,p2=val-inv,alloc=total?val/total*100:0;
 return `<div class="card"><div class="row" style="border:0;padding-top:0"><span><b>${esc(m.name)}</b> <span class="muted">${esc(m.sym||'')}</span></span><b>${fmt(val)}</b></div>
 <div class="row"><span>Units (kitta)</span><b>${m.units}</b></div>
