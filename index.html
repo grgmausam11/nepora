@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#071a12"><meta name="description" content="Higher-probability NEPSE stock ideas with honest reasons. Proof before profit.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NEPORA"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<meta property="og:title" content="NEPORA — Free Nepal Stock Ideas"><meta property="og:description" content="Top 30 Investment & Trading stocks with honest reasons. Free forever, English + Nepali."><meta property="og:url" content="https://grgmausam11.github.io/nepora/"><meta property="og:image" content="https://grgmausam11.github.io/nepora/icon-512.png"><meta name="twitter:card" content="summary">
 <title>NEPORA (working name) — Proof Before Profit</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
@@ -289,6 +290,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 </div></div></div>
 
 <div class="warn"><svg class="ic"><use href="#i-alert"/></svg>Educational tool only. Scores show higher-probability setups with reasons — never guaranteed profit. Markets can fall. Do your own research or consult a licensed advisor before investing real money.</div>
+<button class="ghost" onclick="shareApp()">Share NEPORA with friends — free</button>
 <button class="gold" style="margin-top:16px" onclick="logout()">Sign out</button>
 </div>
 
@@ -370,6 +372,7 @@ function saveProfile(){state.profile={phone:$('pf-phone').value.trim(),city:$('p
  type:$('pf-type').value,risk:$('pf-risk').value,budget:$('pf-budget').value,broker:$('pf-broker').value.trim()};
  saveState();toast('Personal details saved')}
 function setAlerts(on){state.alertsOn=on;saveState();renderMe();toast(on?'Price alerts on':'Price alerts off')}
+async function shareApp(){const d={title:'NEPORA — Free Nepal Stock Ideas',text:'Free app: Top 30 Investment & Trading stocks with honest reasons. English + Nepali.',url:'https://grgmausam11.github.io/nepora/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('Link copied — share it anywhere')}}catch(e){}}
 function logout(){localStorage.removeItem('nepora_session');location.reload()}
 function go(v){['home','ideas','watch','my','paper','learn','me','detail'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
