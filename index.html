@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a12"><meta name="description" content="Higher-probability NEPSE stock ideas with honest reasons. Proof before profit.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NEPORA"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>NEPORA (working name) — Proof Before Profit</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body{background:#030a07;color:#f3efe4}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:28px 20px 104px;background:radial-gradient(120% 60% at 50% -10%,#123524 0%,#071a12 45%,#030a07 100%)}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:40px;font-weight:500;letter-spacing:.34em;background:linear-gradient(100deg,#8a6d2f,#e9d28a 45%,#b8912f 70%,#f4e3a1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{letter-spacing:.42em;font-size:9px;color:#9db3a2;margin:6px 0 16px;text-transform:uppercase}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(212,175,55,.22);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+input,select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(212,175,55,.25);background:rgba(3,12,8,.65);color:#f3efe4;margin:6px 0;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+::placeholder{color:#7e9484}
+button{cursor:pointer;border:0;border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px;letter-spacing:.02em;transition:transform .15s,box-shadow .15s}
+button:active{transform:scale(.98)}
+.gold{background:linear-gradient(100deg,#a8842c,#e9d28a 50%,#b8912f);color:#171204;width:100%;box-shadow:0 10px 26px rgba(212,175,55,.28)}
+.ghost{background:transparent;color:#e9d28a;border:1px solid rgba(212,175,55,.45);width:100%;margin-top:9px}
+.small{font-size:12.5px;color:#9db3a2;line-height:1.65}
+.tabs{display:flex;gap:6px;margin:16px 0;padding:5px;background:rgba(3,12,8,.6);border:1px solid rgba(212,175,55,.2);border-radius:99px}
+.tabs button{flex:1;background:transparent;color:#9db3a2;border-radius:99px;padding:11px 6px;font-size:13.5px}
+.tabs button.on{background:linear-gradient(100deg,#a8842c,#e9d28a 55%,#b8912f);color:#171204;box-shadow:0 6px 18px rgba(212,175,55,.3)}
+.stock{display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));border:1px solid rgba(212,175,55,.18);border-radius:20px;padding:16px;margin:11px 0;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.score{width:56px;height:56px;border-radius:50%;border:1.5px solid #d4af37;outline:1px solid rgba(212,175,55,.35);outline-offset:3px;display:grid;place-items:center;font-family:Georgia,serif;font-size:19px;color:#e9d28a;flex:none;background:radial-gradient(circle at 35% 30%,rgba(233,210,138,.22),rgba(0,0,0,.25))}
+.grow{flex:1}.name{font-weight:700;letter-spacing:.01em}.muted{color:#9db3a2;font-size:12.5px;line-height:1.55}
+.up{color:#5fd68b;font-weight:700}.down{color:#f08a7d;font-weight:700}
+.pill{display:inline-block;padding:5px 12px;border-radius:99px;border:1px solid rgba(212,175,55,.4);color:#e9d28a;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;background:rgba(4,14,9,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(212,175,55,.25);padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:#8aa893;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 2px}
+nav button.on{color:#e9d28a}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:5px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a8842c,#e9d28a);border-radius:99px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(212,175,55,.12);font-size:14px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:24px;letter-spacing:.02em;margin:18px 0 8px}
+h3{margin:20px 0 8px;color:#e9d28a;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.warn{background:rgba(120,84,10,.14);border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:14px;font-size:13px;line-height:1.65}
+.good{background:rgba(20,90,50,.16);border:1px solid rgba(95,214,139,.35);border-radius:16px;padding:14px;font-size:13.5px;line-height:1.7}
+.hidden{display:none}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:linear-gradient(100deg,#a8842c,#e9d28a);color:#171204;padding:12px 20px;border-radius:99px;font-weight:700;z-index:9;display:none;max-width:92%;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+canvas{width:100%;height:150px;background:rgba(3,12,8,.65);border:1px solid rgba(212,175,55,.18);border-radius:18px}
+details{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border:1px solid rgba(212,175,55,.18);border-radius:18px;padding:16px;margin:10px 0;line-height:1.7;font-size:14px}
+summary{font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(212,175,55,.22);border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.stat b{font-family:Georgia,serif;font-weight:500;font-size:21px;color:#e9d28a}
+
+.ic{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:7px}
+nav .ic{width:22px;height:22px;display:block;margin:0 auto 4px}
+h2 .ic,h3 .ic{color:#e9d28a}
+.stock{border-left:3px solid rgba(212,175,55,.55)}
+.stat:first-child{border-top:3px solid #2dd4bf}.stat:last-child{border-top:3px solid #d4af37}
+.up{color:#34d399}.down{color:#fb7185}
+
+#chatfab{position:fixed;right:18px;bottom:96px;z-index:20;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#a8842c,#e9d28a);color:#171204;box-shadow:0 16px 36px rgba(0,0,0,.55);display:grid;place-items:center}
+#chatfab .ic{width:27px;height:27px;margin:0}
+#chatpanel{position:fixed;inset:0;z-index:30;background:rgba(2,8,5,.72);backdrop-filter:blur(6px);display:none}
+#chatbox{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);height:min(86vh,760px);background:linear-gradient(180deg,#0a2015,#04100b);border:1px solid rgba(212,175,55,.35);border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden}
+#chathead{padding:16px 18px;border-bottom:1px solid rgba(212,175,55,.22);display:flex;justify-content:space-between;align-items:center}
+#chatmsgs{flex:1;overflow-y:auto;padding:16px}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;margin:8px 0;line-height:1.65;font-size:14px;white-space:pre-wrap}
+.msg.me{margin-left:auto;background:linear-gradient(100deg,#a8842c,#e9d28a);color:#171204;border-bottom-right-radius:6px;font-weight:600}
+.msg.bot{background:rgba(255,255,255,.055);border:1px solid rgba(212,175,55,.2);border-bottom-left-radius:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px}
+.chips button{flex:none;background:transparent;border:1px solid rgba(212,175,55,.45);color:#e9d28a;border-radius:99px;padding:8px 13px;font-size:12.5px}
+#chatrow{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(212,175,55,.22)}
+#chatrow input{margin:0;flex:1}#chatrow button{width:auto}
+.langseg{display:inline-flex;border:1px solid rgba(216,183,106,.45);border-radius:999px;overflow:hidden;margin:0 0 12px;background:rgba(255,255,255,.04)}
+.langseg button{width:auto;margin:0;padding:9px 20px;background:transparent;color:#e9e2cf;border:0;font-weight:700;cursor:pointer}
+.langseg button.on{background:linear-gradient(135deg,#d8b76a,#b8933f);color:#14251b}
+
+/* iPhone-premium polish + Light theme */
+html{transition:background .35s}
+body,.wrap,.card,.stock,.stat,nav,input,select,details,#chatbox{transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+.card,.stock,.stat{border-radius:24px}
+nav{backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+.langseg{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-theme="light"] body{background:#e9e4d8;color:#12271c}
+html[data-theme="light"] .wrap{background:radial-gradient(120% 55% at 50% -10%,#fffdf6 0%,#f7f2e7 48%,#ece4d3 100%)}
+html[data-theme="light"] .logo{background:linear-gradient(100deg,#7c5c14,#c9a227 45%,#8a6d2f 70%,#d8b76a);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .tag{color:#6d7f70}
+html[data-theme="light"] .card,html[data-theme="light"] .stat,html[data-theme="light"] details{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,252,244,.72));border-color:rgba(168,132,44,.28);box-shadow:0 16px 38px rgba(90,70,25,.14),inset 0 1px 0 #fff}
+html[data-theme="light"] .stock{background:linear-gradient(160deg,#fffefa,#fbf6ea);border-color:rgba(168,132,44,.24);box-shadow:0 12px 28px rgba(90,70,25,.12)}
+html[data-theme="light"] input,html[data-theme="light"] select{background:rgba(255,255,255,.88);color:#12271c;border-color:rgba(168,132,44,.32);box-shadow:inset 0 1px 3px rgba(90,70,25,.08)}
+html[data-theme="light"] ::placeholder{color:#8b9a8d}
+html[data-theme="light"] .small,html[data-theme="light"] .muted{color:#5f7263}
+html[data-theme="light"] .ghost{color:#7c5c14;border-color:rgba(168,132,44,.5);background:rgba(255,255,255,.55)}
+html[data-theme="light"] .tabs{background:rgba(233,226,210,.85);border-color:rgba(168,132,44,.25)}
+html[data-theme="light"] .tabs button{color:#6d7f70}
+html[data-theme="light"] .score{color:#7c5c14;background:radial-gradient(circle at 35% 30%,#fff7dd,#f1e2b8)}
+html[data-theme="light"] .pill{color:#7c5c14}
+html[data-theme="light"] nav{background:rgba(250,247,239,.86);border-top-color:rgba(168,132,44,.28)}
+html[data-theme="light"] nav button{color:#7d8f80}
+html[data-theme="light"] nav button.on{color:#8a6d1f}
+html[data-theme="light"] .bar{background:rgba(18,39,28,.1)}
+html[data-theme="light"] .row{border-bottom-color:rgba(168,132,44,.16)}
+html[data-theme="light"] h3,html[data-theme="light"] h2 .ic,html[data-theme="light"] h3 .ic{color:#8a6d1f}
+html[data-theme="light"] .stat b{color:#7c5c14}
+html[data-theme="light"] canvas{background:#fffefa;border-color:rgba(168,132,44,.25)}
+html[data-theme="light"] .warn{background:#fdf3d7}
+html[data-theme="light"] .good{background:#e7f6ec}
+html[data-theme="light"] #chatpanel{background:rgba(60,50,25,.35)}
+html[data-theme="light"] #chatbox{background:linear-gradient(180deg,#fffdf6,#f7f1e2)}
+html[data-theme="light"] .msg.bot{background:#fff;border-color:rgba(168,132,44,.25)}
+html[data-theme="light"] .chips button{color:#7c5c14}
+html[data-theme="light"] .langseg{background:rgba(255,255,255,.65)}
+html[data-theme="light"] .langseg button{color:#43584a}
+html[data-theme="light"] .up{color:#0a8a4d}html[data-theme="light"] .down{color:#d92d20}
+
+.acc{margin:12px 0;border-radius:24px;overflow:hidden}
+.acc-head{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:18px 20px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(212,175,55,.22);border-radius:24px;color:inherit;font-size:16px}
+.acc-head .chev{margin-left:auto;transition:transform .3s;color:#d8b76a;font-size:20px;line-height:1}
+.acc.open .acc-head{border-radius:24px 24px 0 0}
+.acc.open .chev{transform:rotate(90deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc.open .acc-body{max-height:1200px}
+.acc-body .card{margin:0;border-radius:0 0 24px 24px;border-top:0}
+html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fbf6ea);border-color:rgba(168,132,44,.28);box-shadow:0 12px 28px rgba(90,70,25,.1)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5v5c0 4.8 3 8.4 7 10 4-1.6 7-5.2 7-10v-5z"/><path d="m9 11.5 2 2 4-4.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16v-9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="15.5" r=".8" fill="currentColor"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></symbol></defs></svg>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+<div class="logo">NEPORA</div><div class="tag">PROOF BEFORE PROFIT · WORKING NAME</div>
+<div id="ioshint" class="card hidden" style="padding:14px 16px">
+<b>Install NEPORA on your iPhone — free</b>
+<p class="small">Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>. It opens full-screen like a real app.</p>
+<button class="ghost" onclick="document.getElementById('ioshint').classList.add('hidden');localStorage.setItem('nepora_ioshint','1')">Got it</button></div>
+<span class="pill" id="datalabel">Connecting to real NEPSE data…</span>
+
+<!-- AUTH -->
+<section id="auth">
+<div class="card"><h2>Start investing with reasons, not rumours.</h2>
+<p class="small">See higher-probability stocks for Investment and Trading — with why, risk, and proof shown. Never guaranteed profit.</p>
+<p class="small"><b>Free forever for everyone — no subscription, no hidden charges.</b></p>
+<input id="aname" placeholder="Your name (for new account)">
+<input id="aemail" type="email" placeholder="Email">
+<input id="apass" type="password" placeholder="Password">
+<button class="gold" onclick="signup()">Create free account</button>
+<button class="ghost" onclick="login()">Sign in</button>
+<button class="ghost" onclick="demo()"><svg class="ic"><use href="#i-play"/></svg>Try demo instantly</button>
+<p class="small" style="margin-top:10px">Beta: account saved on this device only (cloud accounts coming). Educational analysis only. Not financial advice. Buy/sell through your own broker TMS / MeroShare.</p></div>
+<div style="text-align:center;margin-top:16px">
+<div class="langseg" role="group" aria-label="Language / भाषा">
+<button id="lang-en" onclick="setLang('en')">English</button><button id="lang-ne" onclick="setLang('ne')">नेपाली</button>
+</div>
+<div class="langseg" role="group" aria-label="Theme">
+<button id="theme-light" onclick="setTheme('light')">Light</button><button id="theme-dark" onclick="setTheme('dark')">Dark</button>
+</div></div>
+</section>
+
+<!-- APP -->
+<section id="app" class="hidden">
+
+<div id="view-home">
+<div class="row"><span>Namaste, <b id="uname"></b> </span><span class="muted" id="clock"></span></div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><div class="muted">NEPSE Index</div><b id="index">2,712.4</b><div id="indexchg" class="up">+0.42%</div></div>
+<div class="stat"><div class="muted">Paper portfolio</div><b id="pvalue">Rs 1,00,000</b><div class="muted" id="ppl">Practice money</div></div>
+</div>
+<h2><svg class="ic"><use href="#i-trend"/></svg>Market updates</h2>
+<button class="ghost" onclick="refreshData()">Refresh real data</button><p class="small" id="refreshnote"></p>
+<div id="movers"></div>
+<h2><svg class="ic"><use href="#i-spark"/></svg>Stock news</h2>
+<p class="small">Sample news for design review — real news feed connects with live data.</p>
+<div id="news"></div>
+<button class="ghost" onclick="go('learn')"><svg class="ic"><use href="#i-book"/></svg>Learn: investing basics & calculators</button>
+</div>
+
+<div id="view-ideas" class="hidden">
+<div class="tabs"><button id="tab-inv" class="on" onclick="setMode('inv')">Best for Investment</button>
+<button id="tab-trd" onclick="setMode('trd')">Best for Trading</button></div>
+<input id="q" placeholder="Search company or sector…" oninput="render()">
+<div class="grid"><select id="sector" onchange="render()"><option value="">All sectors</option></select>
+</div>
+<p class="small" style="margin:4px 2px">Score = how many good signs a stock has (0–100). Higher = higher probability, never guaranteed. Tap a stock to see the proof.</p>
+<p class="small" id="top30note" style="margin:10px 2px"></p><div id="list"></div>
+</div>
+
+<div id="view-detail" class="hidden"></div>
+
+<div id="view-my" class="hidden"><h2><svg class="ic"><use href="#i-wallet"/></svg>My Stocks</h2>
+<p class="small">List the stocks you own — units and buy price — and see your total valuation, profit/loss and allocation. Saved in your account on this device.</p>
+<h3><svg class="ic"><use href="#i-star"/></svg>Wishlist</h3><div id="watchlist"></div>
+<h3><svg class="ic"><use href="#i-bell"/></svg>Price alerts</h3><div id="alerts"></div>
+<h3><svg class="ic"><use href="#i-wallet"/></svg>Portfolio</h3>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><div class="muted">Total valuation</div><b id="my-total">Rs 0</b><div class="muted" id="my-count">0 stocks</div></div>
+<div class="stat"><div class="muted">Total profit / loss</div><b id="my-pl">Rs 0</b><div class="muted" id="my-invested">Invested Rs 0</div></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Add your stock</h3>
+<input id="my-name" placeholder="Company name (e.g. Himal Bank)">
+<input id="my-sym" placeholder="Symbol (e.g. HIMB) — optional">
+<div class="grid"><input id="my-units" type="number" min="1" placeholder="Units (kitta)">
+<input id="my-buy" type="number" min="1" placeholder="Buy price per unit (Rs)"></div>
+<input id="my-cur" type="number" min="1" placeholder="Current price per unit (Rs) — auto if symbol matches">
+<button class="gold" onclick="addMy()">Add to My Stocks</button>
+<p class="small" style="margin-top:8px">Tip: if the symbol matches a stock in Ideas, current price updates automatically. Otherwise enter current price yourself and update it anytime with Edit.</p></div>
+<div id="my-list"></div>
+<button class="ghost" onclick="go('paper')">Practice trading (virtual Rs 1,00,000)</button></div>
+
+<div id="view-watch" class="hidden"><h2><svg class="ic"><use href="#i-chart"/></svg>Watch — all stocks</h2>
+<p class="small">Tap any stock for full history, news, dividend, floorsheet and analysis.</p>
+<input id="wq" placeholder="Search company, symbol or sector…" oninput="renderWatch()">
+<div id="allstocks"></div></div>
+
+<div id="view-paper" class="hidden"><h2><svg class="ic"><use href="#i-target"/></svg>Paper trading</h2>
+<p class="small">Practice with Rs 1,00,000 virtual money. No real money, no real orders.</p>
+<div class="card"><div class="row"><span>Cash</span><b id="cash"></b></div>
+<div class="row"><span>Holdings value</span><b id="hval"></b></div>
+<div class="row"><span>Total</span><b id="total"></b></div>
+<button class="ghost" onclick="resetPaper()">Reset practice account</button></div>
+<h3>Your holdings</h3><div id="holdings"></div>
+<h3>History</h3><div id="history"></div></div>
+
+<div id="view-learn" class="hidden"><h2><svg class="ic"><use href="#i-book"/></svg>Learn in 2 minutes</h2>
+<details><summary>Investment vs Trading — what's the difference?</summary><p>Investment = strong company for months/years (profit, dividend, safety). Trading = price movement for days/weeks (trend, volume, candles). A great company can be a bad trade today, and a hot trade can be a weak company. That's why we score them separately.</p></details>
+<details><summary>What does the score mean?</summary><p>Score /100 shows how many good signs a stock has. Higher score = higher probability setup, <b>not</b> guaranteed profit. Always read “why” and “what can go wrong”.</p></details>
+<details><summary>EPS, P/E, ROE in simple words</summary><p><b>EPS</b> = profit per share. <b>P/E</b> = how expensive the share is vs profit. <b>ROE</b> = how well the company uses owners' money. Growing EPS + fair P/E + strong ROE = healthy.</p></details>
+<details><summary>Candlestick basics</summary><p>Green candle = buyers won that day. Long lower wick (hammer) after a fall can mean buyers are returning. One candle alone means little — we confirm with trend + volume.</p></details>
+<h3><svg class="ic"><use href="#i-calc"/></svg>Risk calculator</h3><div class="card">
+<input id="rcap" type="number" placeholder="Your capital (Rs)" value="100000">
+<input id="rrisk" type="number" placeholder="Risk per trade (%)" value="2">
+<input id="rentry" type="number" placeholder="Entry price (Rs)">
+<input id="rstop" type="number" placeholder="Stop-loss price (Rs)">
+<button class="gold" onclick="calcRisk()">Calculate safe quantity</button>
+<p id="rout" style="margin-top:10px;line-height:1.6"></p></div>
+<h3><svg class="ic"><use href="#i-trend"/></svg>SIP calculator</h3><div class="card">
+<input id="samt" type="number" placeholder="Monthly amount (Rs)" value="5000">
+<input id="syrs" type="number" placeholder="Years" value="10">
+<input id="sret" type="number" placeholder="Expected yearly return (%)" value="12">
+<button class="gold" onclick="calcSip()">Calculate</button>
+<p id="sout" style="margin-top:10px;line-height:1.6"></p></div>
+</div>
+
+<div id="view-me" class="hidden">
+<h2><svg class="ic"><use href="#i-user"/></svg>Me</h2>
+<div class="card" style="text-align:center;padding:26px 20px">
+<div id="avatar" style="width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:30px;color:#171204;background:linear-gradient(135deg,#a8842c,#e9d28a);box-shadow:0 14px 30px rgba(168,132,44,.35)">N</div>
+<div style="font-family:Georgia,serif;font-size:22px" id="pname2"></div>
+<div class="muted" id="pemail2"></div>
+<span class="pill" style="margin-top:10px">Free Forever · Rs 0</span>
+</div>
+
+<div class="acc" id="acc-personal">
+<button class="acc-head" onclick="toggleAcc('acc-personal')"><svg class="ic"><use href="#i-user"/></svg><span><b>Personal Details</b><div class="muted">Name, phone, investor type, budget</div></span><span class="chev">›</span></button>
+<div class="acc-body"><div class="card">
+<div class="row"><span>Name</span><b id="pname"></b></div>
+<div class="row"><span>Email</span><b id="pemail"></b></div>
+<label class="small">Phone number</label><input id="pf-phone" placeholder="98XXXXXXXX" inputmode="tel">
+<label class="small">City</label><input id="pf-city" placeholder="e.g. Kathmandu">
+<label class="small">I am mainly a</label>
+<select id="pf-type"><option>Beginner</option><option>Long-term Investor</option><option>Trader</option><option>Dividend Investor</option></select>
+<label class="small">Risk comfort</label>
+<select id="pf-risk"><option>Low — safety first</option><option>Medium — balanced</option><option>High — growth first</option></select>
+<label class="small">Monthly investment budget (Rs)</label><input id="pf-budget" type="number" placeholder="e.g. 10000">
+<label class="small">My broker (optional)</label><input id="pf-broker" placeholder="Broker name / number">
+<button class="gold" onclick="saveProfile()">Save personal details</button>
+<p class="small" style="margin-top:8px">Saved on this device in beta. Never enter your TMS / MeroShare password here.</p>
+</div></div></div>
+
+<div class="acc" id="acc-settings">
+<button class="acc-head" onclick="toggleAcc('acc-settings')"><svg class="ic"><use href="#i-spark"/></svg><span><b>Settings</b><div class="muted">Language, theme, alerts, data</div></span><span class="chev">›</span></button>
+<div class="acc-body"><div class="card">
+<div class="row"><span>Language / भाषा</span><span class="langseg" style="margin:0"><button id="lang-en2" onclick="setLang('en')">English</button><button id="lang-ne2" onclick="setLang('ne')">नेपाली</button></span></div>
+<div class="row"><span>Theme</span><span class="langseg" style="margin:0"><button id="theme-light2" onclick="setTheme('light')">Light</button><button id="theme-dark2" onclick="setTheme('dark')">Dark</button></span></div>
+<div class="row"><span>Price alerts</span><span class="langseg" style="margin:0"><button id="alerts-on" onclick="setAlerts(true)">On</button><button id="alerts-off" onclick="setAlerts(false)">Off</button></span></div>
+<button class="ghost" onclick="refreshData();toast('Refreshing real NEPSE data…')">Refresh real data</button>
+<button class="ghost" onclick="resetPaper()">Reset practice account (Rs 1,00,000)</button>
+<div class="row"><span>App version</span><b>Beta 1.0</b></div>
+<div class="row"><span>Data source</span><b>NEPSE via YONEPSE (beta)</b></div>
+</div></div></div>
+
+<div class="warn"><svg class="ic"><use href="#i-alert"/></svg>Educational tool only. Scores show higher-probability setups with reasons — never guaranteed profit. Markets can fall. Do your own research or consult a licensed advisor before investing real money.</div>
+<button class="gold" style="margin-top:16px" onclick="logout()">Sign out</button>
+</div>
+
+<nav>
+<button data-v="home" class="on" onclick="go('home')"><svg class="ic"><use href="#i-home"/></svg>Home</button>
+<button data-v="ideas" onclick="go('ideas')"><svg class="ic"><use href="#i-spark"/></svg>Ideas</button>
+<button data-v="watch" onclick="go('watch')"><svg class="ic"><use href="#i-chart"/></svg>Watch</button>
+<button data-v="my" onclick="go('my')"><svg class="ic"><use href="#i-wallet"/></svg>My Stocks</button>
+<button data-v="me" onclick="go('me')"><svg class="ic"><use href="#i-user"/></svg>Me</button>
+</nav>
+</section>
+</div>
+<button id="chatfab" class="hidden" onclick="toggleChat(true)" aria-label="Ask NEPORA chat"><svg class="ic"><use href="#i-chat"/></svg></button>
+<div id="chatpanel"><div id="chatbox">
+<div id="chathead"><div><b style="font-family:Georgia,serif;letter-spacing:.14em;color:#e9d28a">ASK NEPORA</b>
+<div class="muted">Honest reasons. No guaranteed profit.</div></div>
+<button class="ghost" style="width:auto;margin:0;padding:8px 14px" onclick="toggleChat(false)">Close</button></div>
+<div id="chatmsgs"></div>
+<div class="chips">
+<button onclick="askQuick('I want to buy HDL, what should I do?')">Buy HDL?</button>
+<button onclick="askQuick('Top 5 stocks for investment')">Top investment</button>
+<button onclick="askQuick('Top 5 stocks for trading')">Top trading</button>
+<button onclick="askQuick('Compare NABIL and NIMB')">Compare stocks</button>
+<button onclick="askQuick('How much should I invest?')">How much to invest?</button>
+</div>
+<div id="chatrow"><input id="chatin" placeholder="Ask… e.g. I want to buy HDL, what should I do?"
+onkeydown="if(event.key==='Enter')sendChat()"><button class="gold" onclick="sendChat()">Send</button></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let STOCKS=[
+{s:'HIMB',n:'Himal Bank (sample)',sec:'Banking',p:512,chg:1.8,inv:88,trd:74,eps:38.2,pe:13.4,roe:17.1,div:14,candle:'Bullish engulfing',why:'Profit growing 3 years, fair price vs sector, regular dividend, strong ROE.',risk:'Banking sector falls together if interest rates rise.',f:[23,13,17,14,13,8],tf:[19,15,15,12,7,6]},
+{s:'SOLH',n:'Solar Hydro (sample)',sec:'Hydropower',p:386,chg:3.4,inv:75,trd:91,eps:21.5,pe:17.9,roe:13.8,div:10,candle:'Breakout + volume',why:'Price above 20/50-day trend, volume 2.4x average, room till resistance.',risk:'Hydro stocks swing hard in dry season; momentum can reverse fast.',f:[19,11,14,11,12,8],tf:[24,19,18,14,8,8]},
+{s:'EVRT',n:'Everest Insurance (sample)',sec:'Insurance',p:724,chg:0.6,inv:84,trd:63,eps:44.0,pe:16.5,roe:15.6,div:18,candle:'Doji at support',why:'Steady premium growth, high dividend history, low debt.',risk:'Big claim year can cut profit suddenly.',f:[21,12,15,15,14,7],tf:[15,11,12,10,7,8]},
+{s:'KTMF',n:'Kathmandu Foods (sample)',sec:'Manufacturing',p:298,chg:-1.2,inv:68,trd:58,eps:16.8,pe:17.7,roe:12.4,div:8,candle:'Hammer',why:'Daily-use products, sales stable in slow economy.',risk:'Raw material price rise squeezes margin.',f:[17,10,13,10,11,7],tf:[13,10,11,11,6,7]},
+{s:'TELN',n:'TeleNepal (sample)',sec:'Telecom',p:845,chg:0.9,inv:85,trd:66,eps:52.3,pe:16.2,roe:19.2,div:20,candle:'Higher highs',why:'Market leader, cash-rich, generous dividend.',risk:'Slow growth; price already reflects quality.',f:[20,14,14,15,14,8],tf:[17,12,13,11,6,7]},
+{s:'MICR',n:'Sajilo Microfinance (sample)',sec:'Microfinance',p:1240,chg:4.7,inv:64,trd:86,eps:48.6,pe:25.5,roe:21.0,div:12,candle:'Three white soldiers',why:'Strong momentum and volume; earnings growing fast.',risk:'Expensive valuation — small bad news, big fall. High risk.',f:[18,14,8,9,8,7],tf:[23,18,17,14,6,8]},
+{s:'HOTL',n:'Himalayan Hotels (sample)',sec:'Hotels',p:456,chg:2.1,inv:65,trd:78,eps:19.4,pe:23.5,roe:11.9,div:6,candle:'Morning star',why:'Tourism recovery lifting occupancy and room rates.',risk:'Seasonal business; political/shock events hit fast.',f:[18,10,11,8,11,7],tf:[20,16,15,13,7,7]},
+{s:'DEV B'.replace(' ',''),n:'Pragati Development Bank (sample)',sec:'Development Bank',p:402,chg:-0.4,inv:75,trd:58,eps:29.7,pe:13.5,roe:14.7,div:12,candle:'Inside bar',why:'Cheap vs profit, decent ROE, improving loan quality.',risk:'Smaller bank — less liquidity, wider swings.',f:[19,11,16,12,11,6],tf:[14,10,12,9,7,6]},
+];
+const INV_F=['Profit & EPS growth','ROE quality','Valuation vs sector','Dividend consistency','Debt safety','Liquidity'];
+const DVD_F=['Cash dividend yield','Total dividend (cash+bonus)','Dividend consistency','EPS cover','Company strength'];
+const TRD_F=['Trend (20/50-day)','Volume breakout','Momentum RSI/MACD','Candlestick confirmation','Support/resistance room','Liquidity'];
+let mode='inv',user=null,state=null,index=2712.4;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'Rs '+Math.round(n).toLocaleString('en-IN');
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function users(){return JSON.parse(localStorage.getItem('nepora_users')||'{}')}
+function saveUsers(u){localStorage.setItem('nepora_users',JSON.stringify(u))}
+function freshState(){return{watch:[],alerts:[],cash:100000,holdings:{},history:[],myStocks:[]}}
+function loadState(){state=JSON.parse(localStorage.getItem('nepora_state_'+user.email)||'null')||freshState();if(!state.myStocks)state.myStocks=[]}
+function saveState(){localStorage.setItem('nepora_state_'+user.email,JSON.stringify(state))}
+async function hashPw(pw){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('nepora:'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'plain:'+pw}}
+async function signup(){const n=$('aname').value.trim(),e=$('aemail').value.trim().toLowerCase(),p=$('apass').value;
+if(!n||!e.includes('@')||p.length<4)return toast('Enter name, valid email, password 4+ chars');
+const u=users();if(u[e])return toast('Account exists — sign in');u[e]={name:n,pass:await hashPw(p)};saveUsers(u);start({name:n,email:e});toast('Welcome to NEPORA ')}
+async function login(){const e=$('aemail').value.trim().toLowerCase(),p=$('apass').value,u=users();
+if(!u[e]||(u[e].pass!==await hashPw(p)&&u[e].pass!==p))return toast('Wrong email or password');start({name:u[e].name,email:e})}
+function demo(){start({name:'Demo User',email:'demo@nepora.app'})}
+function start(u){user=u;localStorage.setItem('nepora_session',JSON.stringify(u));loadState();
+$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('chatfab').classList.remove('hidden');initChat();
+$('uname').textContent=u.name;$('pname').textContent=u.name;$('pemail').textContent=u.email;
+const secs=[...new Set(STOCKS.map(s=>s.sec))];$('sector').innerHTML='<option value="">All sectors</option>'+secs.map(s=>`<option>${s}</option>`).join('');
+render();renderHome();renderWatch();renderWish();renderMy();renderPaper();tickClock()}
+
+function toggleAcc(id){document.querySelectorAll('.acc').forEach(a=>{if(a.id!==id)a.classList.remove('open')});$(id).classList.toggle('open')}
+function renderMe(){const u=users()[session]||{};const pf=(state&&state.profile)||{};
+ $('pname').textContent=u.name||'Investor';$('pname2').textContent=u.name||'Investor';
+ $('pemail').textContent=session||'';$('pemail2').textContent=session||'';
+ $('avatar').textContent=(u.name||'N').trim().charAt(0).toUpperCase();
+ $('pf-phone').value=pf.phone||'';$('pf-city').value=pf.city||'';
+ $('pf-type').value=pf.type||'Beginner';$('pf-risk').value=pf.risk||'Medium — balanced';
+ $('pf-budget').value=pf.budget||'';$('pf-broker').value=pf.broker||'';
+ const on=!state||state.alertsOn!==false;
+ $('alerts-on').classList.toggle('on',on);$('alerts-off').classList.toggle('on',!on);
+ applyTheme();document.querySelectorAll('.langseg button[id^="lang-"]').forEach(b=>b.classList.toggle('on',b.id.startsWith('lang-'+LANG)))}
+function saveProfile(){state.profile={phone:$('pf-phone').value.trim(),city:$('pf-city').value.trim(),
+ type:$('pf-type').value,risk:$('pf-risk').value,budget:$('pf-budget').value,broker:$('pf-broker').value.trim()};
+ saveState();toast('Personal details saved')}
+function setAlerts(on){state.alertsOn=on;saveState();renderMe();toast(on?'Price alerts on':'Price alerts off')}
+function logout(){localStorage.removeItem('nepora_session');location.reload()}
+function go(v){['home','ideas','watch','my','paper','learn','me','detail'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+if(v==='home')renderHome();if(v==='ideas')render();if(v==='my'){renderMy();renderWish()}if(v==='watch')renderWatch();if(v==='paper')renderPaper();if(v==='me')renderMe();window.scrollTo(0,0)}
+function setMode(m){mode=m;['inv','trd'].forEach(x=>$('tab-'+x).classList.toggle('on',x===m));render()}
+function riskLabel(sc){return sc>=82?'Lower risk':sc>=72?'Medium risk':'Higher risk'}
+function render(){const q=$('q').value.toLowerCase(),sec=$('sector').value;
+let list=STOCKS.filter(s=>(mode!=='dvd'||!/mutual/i.test(s.sec))&&(!sec||s.sec===sec)&&(s.n.toLowerCase().includes(q)||s.sec.toLowerCase().includes(q)||s.s.toLowerCase().includes(q)));
+list.forEach(x=>{if(x.dvd===undefined){x.dvd=Math.round((x.div||0)*2.2);x.dvf=[Math.round((x.div||0)*1.2),x.div||0,12,10,Math.round(x.inv*0.15)]}});
+list.sort((a,b)=>b[mode]-a[mode]||b.chg-a.chg);
+const totalFound=list.length;list=list.slice(0,30);
+$('top30note').textContent='Top '+list.length+' '+(mode==='inv'?'Investment':mode==='trd'?'Trading':'Dividend')+' stocks · highest probability first (#1 = strongest)'+(totalFound>30?' · ranked from '+totalFound+' stocks':'');
+$('list').innerHTML=list.length?list.map((s,i)=>`<div class="stock" onclick="detail('${s.s}',true)">
+<div class="score">${s[mode]}</div><div class="grow"><div class="name">#${i+1} ${s.n}</div>
+<div class="muted">${s.s} · ${s.sec} · ${riskLabel(s[mode])} · Overall rank #${[...STOCKS].sort((a,b)=>b[mode]-a[mode]).findIndex(x=>x.s===s.s)+1}</div>
+<div class="muted">${mode==='inv'?'Long-term company strength':mode==='trd'?'Short-term price setup':'Dividend income strength'} · tap for proof</div></div>
+<div style="text-align:right"><b>Rs ${s.p}</b><div class="${s.chg>=0?'up':'down'}">${s.chg>=0?'+':''}${s.chg.toFixed(1)}%</div></div></div>`).join('')
+:'<div class="card">No stocks match. Try clearing search/filter.</div>'}
+
+
+function dividendNote(s){
+ if(s.dvd===undefined||!s.divInfo)return 'Note: Dividend data is still loading — check Dividend history below before deciding for dividend income.';
+ const cashYield=s.cashDiv?(s.cashDiv/s.p*100):0;
+ const rank=[...STOCKS].filter(x=>x.dvd!==undefined&&!/mutual/i.test(x.sec))
+   .sort((a,b)=>b.dvd-a.dvd).findIndex(x=>x.s===s.s)+1;
+ if(s.dvd>=60)return `Note: Also Best for Dividend because its dividend strength scores ${s.dvd}/100 (rank #${rank} for dividend), latest dividend ${s.divInfo}${s.cashDiv?`, cash about Rs ${s.cashDiv}/share = ${cashYield.toFixed(2)}% cash yield at Rs ${s.p}`:''}. Good for dividend-income users too — but dividend can be cut and price adjusts after book-close.`;
+ if(s.dvd>=45)return `Note: Dividend is average, not Best for Dividend — dividend strength ${s.dvd}/100 (rank #${rank}), latest dividend ${s.divInfo}${s.cashDiv?`, cash yield ${cashYield.toFixed(2)}%`:''}. Dividend-only users should compare stronger dividend stocks first.`;
+ return `Note: Not Best for Dividend because dividend strength is only ${s.dvd}/100 (rank #${rank}), latest dividend ${s.divInfo}${s.cashDiv?`, cash yield only ${cashYield.toFixed(2)}%`:', with little/no cash dividend'}. Choose it for company growth, not dividend income.`}
+
+function ideasSections(s){
+ const isInv=mode==='inv',isDvd=mode==='dvd',factors=isInv?INV_F:isDvd?DVD_F:TRD_F,vals=isInv?s.f:isDvd?s.dvf:s.tf,
+ max=isInv?[25,15,20,15,15,10]:isDvd?[30,20,20,15,15]:[25,20,20,15,10,10],sc=s[mode];
+ const ranked=factors.map((f,i)=>({f,v:vals[i],m:max[i],pct:vals[i]/max[i]}))
+   .sort((a,b)=>b.pct-a.pct);
+ const strong=ranked.slice(0,3),weak=ranked[ranked.length-1];
+ const rank=[...STOCKS].sort((a,b)=>b[mode]-a[mode]).findIndex(x=>x.s===s.s)+1;
+ const avg=Math.round(STOCKS.reduce((a,x)=>a+x[mode],0)/STOCKS.length);
+ const whyMode=isDvd
+  ?`This stock is in Best for Dividend because its dividend strength scores ${sc}/100. Latest dividend: ${s.divInfo||((s.div||0)+'% total')}. ${s.cashDiv?`Cash dividend about Rs ${s.cashDiv} per share = ${(s.cashDiv/s.p*100).toFixed(2)}% cash yield at Rs ${s.p}.`:''} Strongest signs: ${strong.map(x=>`${x.f} (${x.v}/${x.m})`).join(', ')}. Dividend-only means income every year — but price can still fall, so total return matters.`
+  :isInv
+  ?`This stock is in Best for Investment because its company fundamentals score ${sc}/100. Strongest signs: ${strong.map(x=>`${x.f} (${x.v}/${x.m})`).join(', ')}.${s.eps?` EPS is Rs ${s.eps}, P/E ${s.pe||'—'}, ROE ~${s.roe}%.`:''} Investment means months/years — company strength matters more than today's price move (${s.chg>=0?'+':''}${s.chg.toFixed(2)}% today). ${dividendNote(s)}`
+  :`This stock is in Best for Trading because its short-term price setup scores ${sc}/100. Strongest signs: ${strong.map(x=>`${x.f} (${x.v}/${x.m})`).join(', ')}. Today it moved ${s.chg>=0?'+':''}${s.chg.toFixed(2)}% to Rs ${s.p}, and the day signal is: ${s.candle}. Trading means days/weeks — trend, volume and momentum matter most.`;
+ return `<div class="good" style="margin-top:12px"><b>Why for ${isInv?'Investing':isDvd?'Dividend':'Trading'}:</b><br>${whyMode}</div>
+<div class="good" style="margin-top:10px"><b>Why probability is higher:</b><br>
+It ranks <b>#${rank} of ${STOCKS.length}</b> stocks with score <b>${sc}/100</b>, above the market average of ${avg}/100 — that is why it is in the Top 30. ${s.why} Higher probability means more good signs together, never guaranteed profit.</div>
+<div class="warn" style="margin-top:10px"><b>What can go wrong:</b><br>
+${s.risk} Weakest sign right now: ${weak.f} (${weak.v}/${weak.m}). If that worsens or price falls below your stop-loss, exit the plan instead of hoping.</div>`}
+
+function detail(sym,fromIdeas){const s=STOCKS.find(x=>x.s===sym);if(s.dvd===undefined){s.dvd=Math.round((s.div||0)*2.2);s.dvf=[Math.round((s.div||0)*1.2),s.div||0,12,10,Math.round(s.inv*0.15)]}
+const sc=s[mode],factors=mode==='inv'?INV_F:mode==='trd'?TRD_F:DVD_F,vals=mode==='inv'?s.f:mode==='trd'?s.tf:s.dvf,max=mode==='inv'?[25,15,20,15,15,10]:mode==='trd'?[25,20,20,15,10,10]:[30,20,20,15,15];
+const watched=state.watch.includes(sym);
+$('view-detail').innerHTML=`<button class="ghost" onclick="go(detailOrigin)">← Back</button>
+<div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="score" style="width:72px;height:72px;font-size:22px">${sc}</div>
+<div><h2 style="margin:0">${s.n}</h2><div class="muted">${s.s} · ${s.sec} · ${riskLabel(sc)}</div>
+<b style="font-size:22px">Rs ${s.p}</b> <span class="${s.chg>=0?'up':'down'}">${s.chg>=0?'+':''}${s.chg.toFixed(1)}% today</span></div></div>
+<p class="small" style="margin-top:8px">${mode==='inv'?'Investment':mode==='trd'?'Trading':'Dividend'} score /100 — higher probability setup, not guaranteed profit.</p></div>
+<canvas id="chart" width="440" height="150"></canvas>
+<h3><svg class="ic"><use href="#i-chart"/></svg>Score breakdown — the proof</h3>
+${factors.map((f,i)=>`<div class="row"><span>${f}</span><b>${vals[i]}/${max[i]}</b></div><div class="bar"><i style="width:${vals[i]/max[i]*100}%"></i></div>`).join('')}
+${fromIdeas?ideasSections(s):`<div class="good"><b><svg class="ic"><use href="#i-check"/></svg>Why probability is higher:</b><br>${s.why}<br><b>Candlestick:</b> ${s.candle}</div>
+<div class="warn" style="margin-top:10px"><b><svg class="ic"><use href="#i-alert"/></svg>What can go wrong:</b><br>${s.risk}</div>`}
+<h3>Fundamentals</h3>
+<div class="row"><span>EPS</span><b>Rs ${s.eps}</b></div><div class="row"><span>P/E</span><b>${s.pe}x</b></div>
+<div class="row"><span>ROE</span><b>${s.roe}%</b></div><div class="row"><span>Dividend</span><b>${s.div?s.div+'%':'—'}</b></div>
+<h3>Dividend income calculator</h3>
+<input id="divamt" type="number" placeholder="Amount you want to invest (Rs)" value="100000">
+<button class="ghost" onclick="calcDividend('${s.s}')">Calculate expected dividend income</button>
+<p id="divout" style="margin-top:10px;line-height:1.65"></p>
+${detailExtras(s)}
+<h3><svg class="ic"><use href="#i-wallet"/></svg>Practice trade (virtual money)</h3>
+<input id="qty" type="number" value="10" min="1" placeholder="Quantity">
+<div class="grid"><button class="gold" onclick="trade('${s.s}','buy')">Buy practice</button>
+<button class="ghost" style="margin:0" onclick="trade('${s.s}','sell')">Sell practice</button></div>
+<button class="ghost" onclick="toggleWatch('${s.s}')">${watched?'Remove from wishlist':'Add to wishlist'}</button>
+<h3><svg class="ic"><use href="#i-bell"/></svg>Price alert</h3><input id="alertp" type="number" placeholder="Alert me at price (Rs)">
+<button class="ghost" onclick="addAlert('${s.s}')">Set alert</button>`;
+detailFromIdeas=!!fromIdeas;detailOrigin=fromIdeas?'ideas':(document.querySelector('nav button.on')?.dataset.v||'home');go('detail');drawChart(s)}
+function drawChart(s){const c=$('chart'),x=c.getContext('2d');let seed=s.s.charCodeAt(0)*7+s.p;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+let pts=[],v=s.p*0.88;for(let i=0;i<30;i++){v*=1+(rnd()-0.44)*0.03;pts.push(v)}pts[29]=s.p;
+const mn=Math.min(...pts),mx=Math.max(...pts);x.strokeStyle='#d4af37';x.lineWidth=3;x.beginPath();
+pts.forEach((p,i)=>{const px=10+i*(420/29),py=140-(p-mn)/(mx-mn||1)*120;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+x.fillStyle='#a8bfae';x.font='12px system-ui';x.fillText(LIVE?'Price shape (illustrative — real history coming)':'30-day price (sample)',12,16)}
+let detailFromIdeas=false,detailOrigin='ideas';
+function calcDividend(sym){const st=STOCKS.find(x=>x.s===sym),amt=parseFloat($('divamt').value);
+if(!amt||amt<1)return $('divout').textContent='Enter investment amount.';
+const units=Math.floor(amt/st.p),cash=st.cashDiv||0,bonus=st.bonusDiv||0;
+$('divout').innerHTML=`At Rs ${st.p}, Rs ${amt.toLocaleString('en-IN')} buys about <b>${units} units</b>.<br>`+
+(cash?`If last cash dividend repeats (Rs ${cash}/share): about <b>${fmt(units*cash)} cash per year</b> before tax (${(cash/st.p*100).toFixed(2)}% yield).<br>`:'No recent cash dividend in data — income may be bonus shares only or none.<br>')+
+(bonus?`If last bonus repeats (${bonus}%): about <b>${Math.floor(units*bonus/100)} bonus shares</b>.<br>`:'')+
+`<span class="small">Estimate from last dividend only — companies can cut/skip dividend, and price usually adjusts after book-close. Not guaranteed income.</span>`}
+function toggleWatch(sym){state.watch=state.watch.includes(sym)?state.watch.filter(x=>x!==sym):[...state.watch,sym];saveState();toast(state.watch.includes(sym)?'Added to watchlist ':'Removed');detail(sym,detailFromIdeas)}
+function addAlert(sym){const p=parseFloat($('alertp').value);if(!p)return toast('Enter alert price');
+const cur=(STOCKS.find(x=>x.s===sym)||{}).p||p;state.alerts.push({sym,price:p,done:false,dir:p>=cur?'above':'below'});saveState();toast('Alert set '+sym+' at Rs '+p)}
+function trade(sym,side){const s=STOCKS.find(x=>x.s===sym),q=parseInt($('qty').value);
+if(!q||q<1)return toast('Enter quantity');const cost=q*s.p,h=state.holdings[sym]||{qty:0,avg:0};
+if(side==='buy'){if(cost>state.cash)return toast('Not enough practice cash');state.cash-=cost;
+h.avg=(h.avg*h.qty+cost)/(h.qty+q);h.qty+=q}
+else{if(q>h.qty)return toast('You hold only '+h.qty+' shares');state.cash+=cost;h.qty-=q;if(!h.qty)delete state.holdings[sym]}
+if(h.qty)state.holdings[sym]=h;
+state.history.unshift({t:new Date().toLocaleString(),side,sym,q,price:s.p});saveState();renderPaper();
+toast((side==='buy'?'Bought ':'Sold ')+q+' '+sym+' @ Rs '+s.p+' (practice)')}
+function portfolio(){let hv=0;for(const[sym,h]of Object.entries(state.holdings)){const s=STOCKS.find(x=>x.s===sym);if(s)hv+=h.qty*s.p}
+return{hv,total:state.cash+hv}}
+function renderPaper(){if(!state)return;const{hv,total}=portfolio();
+$('cash').textContent=fmt(state.cash);$('hval').textContent=fmt(hv);$('total').textContent=fmt(total);
+$('pvalue').textContent=fmt(total);const pl=total-100000;
+$('ppl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)} practice P/L</span>`;
+const hs=Object.entries(state.holdings);
+$('holdings').innerHTML=hs.length?hs.map(([sym,h])=>{const s=STOCKS.find(x=>x.s===sym),pl=(s.p-h.avg)*h.qty;
+return`<div class="stock" onclick="detail('${sym}')"><div class="grow"><div class="name">${s.n}</div>
+<div class="muted">${h.qty} shares · avg Rs ${h.avg.toFixed(0)} · now Rs ${s.p}</div></div>
+<b class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)}</b></div>`}).join(''):'<div class="card small">No holdings yet. Open a stock and tap Buy practice.</div>';
+$('history').innerHTML=state.history.length?state.history.slice(0,10).map(h=>`<div class="row"><span>${h.side.toUpperCase()} ${h.q} ${h.sym} @ Rs ${h.price}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No practice trades yet.</p>'}
+function resetPaper(){state.cash=100000;state.holdings={};state.history=[];saveState();renderPaper();toast('Practice account reset to Rs 1,00,000')}
+function renderWatch(){const q=($('wq')?$('wq').value:'').toLowerCase();
+const list=STOCKS.filter(x=>x.n.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q));
+$('allstocks').innerHTML=(list.length?list.slice(0,100).map(x=>`<div class="stock" onclick="detail('${x.s}')">
+<div class="score">${x.inv}</div><div class="grow"><div class="name">${x.n}</div>
+<div class="muted">${x.s} · ${x.sec} · Investment ${x.inv} · Trading ${x.trd}</div>
+<div class="muted">Tap for history, news, dividend & floorsheet</div></div>
+<div style="text-align:right"><b>Rs ${x.p}</b><div class="${x.chg>=0?'up':'down'}">${x.chg>=0?'+':''}${x.chg.toFixed(1)}%</div></div></div>`).join('')
+:'<div class="card small">No stocks match your search.</div>')+(list.length>100?'<p class="small">Showing first 100 — search to narrow down.</p>':'')}
+function renderWish(){const w=state.watch.map(sym=>STOCKS.find(s=>s.s===sym)).filter(Boolean);
+$('watchlist').innerHTML=w.length?w.map(s=>`<div class="stock" onclick="detail('${s.s}')"><div class="score">${s[mode]}</div>
+<div class="grow"><div class="name">${s.n}</div><div class="muted">${s.sec}</div></div><b>Rs ${s.p}</b></div>`).join('')
+:'<div class="card small">Wishlist empty. Open any stock in Watch and tap Add to wishlist.</div>';
+$('alerts').innerHTML=state.alerts.length?state.alerts.map((a,i)=>`<div class="row"><span>${a.done?'✅':''} ${a.sym} at Rs ${a.price}</span>
+<button class="ghost" style="width:auto;padding:6px 12px;margin:0" onclick="delAlert(${i})">Delete</button></div>`).join('')
+:'<p class="small">No alerts yet. Set one from a stock page.</p>'}
+function delAlert(i){state.alerts.splice(i,1);saveState();renderWish()}
+function calcRisk(){const cap=+$('rcap').value,r=+$('rrisk').value,e=+$('rentry').value,st=+$('rstop').value;
+if(!cap||!r||!e||!st||e<=st)return $('rout').textContent='Enter capital, risk %, entry and a stop-loss below entry.';
+const riskAmt=cap*r/100,qty=Math.floor(riskAmt/(e-st));
+$('rout').innerHTML=`Risk amount: <b>${fmt(riskAmt)}</b><br>Safe quantity: <b>${qty} shares</b> (${fmt(qty*e)})<br><span class="small">If stop-loss hits, you lose about ${fmt(riskAmt)} — planned, not panic.</span>`}
+function calcSip(){const a=+$('samt').value,y=+$('syrs').value,r=+$('sret').value/100/12,n=y*12;
+if(!a||!y)return $('sout').textContent='Enter amount and years.';
+const fv=r?a*((Math.pow(1+r,n)-1)/r)*(1+r):a*n;
+$('sout').innerHTML=`You invest: <b>${fmt(a*n)}</b><br>Estimated value: <b>${fmt(fv)}</b><br><span class="small">Estimate only — market returns are not guaranteed.</span>`}
+function tickClock(){$('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' NPT'}
+setInterval(()=>{if(!user)return;tickClock();if(LIVE)return;
+STOCKS.forEach(s=>{const d=(Math.random()-0.48)*0.006;s.p=Math.max(10,Math.round(s.p*(1+d)));s.chg=+(s.chg+d*100).toFixed(2)});
+index=+(index*(1+(Math.random()-0.48)*0.001)).toFixed(1);
+$('index').textContent=index.toLocaleString('en-IN');
+state.alerts.forEach(a=>{const s=STOCKS.find(x=>x.s===a.sym);if(!a.done&&s&&((a.dir==='below'&&s.p<=a.price)||(a.dir!=='below'&&s.p>=a.price))){a.done=true;saveState();toast('Alert: '+a.sym+' reached Rs '+s.p)}});
+if(!$('view-ideas').classList.contains('hidden'))render();if(!$('view-home').classList.contains('hidden'))renderHome();if(!$('view-watch').classList.contains('hidden'))renderWatch();if(!$('view-my').classList.contains('hidden'))renderMy();renderPaper()},4000);
+
+
+let NEWS=[
+{t:'NEPSE closes higher as banking and hydro lead gains',src:'Market update · sample',time:'Today, 3:00 PM',sym:'HIMB'},
+{t:'Hydropower stocks see heavy volume amid monsoon generation hopes',src:'Sector news · sample',time:'Today, 1:24 PM',sym:'SOLH'},
+{t:'Insurance companies announce dividend proposals for AGM season',src:'Company news · sample',time:'Today, 11:05 AM',sym:'EVRT'},
+{t:'Microfinance rally continues — analysts warn on valuation',src:'Analysis · sample',time:'Yesterday, 4:40 PM',sym:'MICR'},
+{t:'Tourism arrivals rise, hotel stocks in focus',src:'Sector news · sample',time:'Yesterday, 2:15 PM',sym:'HOTL'}];
+function renderHome(){const sorted=[...STOCKS].sort((a,b)=>b.chg-a.chg);
+const card=x=>`<div class="stock" onclick="detail('${x.s}')"><div class="grow"><div class="name">${x.n}</div>
+<div class="muted">${x.s} · ${x.sec}</div></div><div style="text-align:right"><b>Rs ${x.p}</b>
+<div class="${x.chg>=0?'up':'down'}">${x.chg>=0?'+':''}${x.chg.toFixed(1)}%</div></div></div>`;
+$('movers').innerHTML='<h3>Top gainers</h3>'+sorted.slice(0,3).map(card).join('')
++'<h3>Top losers</h3>'+sorted.slice(-2).reverse().map(card).join('');
+$('news').innerHTML=NEWS.map(n=>`<div class="card" ${n.sym?`onclick="detail('${n.sym}')" style="cursor:pointer"`:''}>
+<div class="name" style="line-height:1.5">${n.t}</div>
+<div class="muted" style="margin-top:6px">${n.src} · ${n.time} </div></div>`).join('')}
+function seeded(sym){let seed=sym.charCodeAt(0)*13+sym.length*7;return()=>{seed=(seed*9301+49297)%233280;return seed/233280}}
+function detailExtras(s){const rnd=seeded(s.s);let rows='',price=s.p;
+for(let i=0;i<7;i++){const close=Math.round(price),open=Math.round(close*(1+(rnd()-0.5)*0.02)),
+high=Math.max(open,close)+Math.round(rnd()*8),low=Math.min(open,close)-Math.round(rnd()*8),
+vol=Math.round(20000+rnd()*180000);
+rows+=`<div class="row"><span>${i===0?'Today':i+' day'+(i>1?'s':'')+' ago'}</span><span>O ${open} · H ${high} · L ${low} · <b>C ${close}</b> · Vol ${vol.toLocaleString('en-IN')}</span></div>`;
+price=close*(1+(rnd()-0.52)*0.02)}
+const divs=s.divHist?s.divHist.slice(0,6).map(h=>`<div class="row"><span>FY ${h.fy}</span><b>${h.total}% total · ${h.cash}% cash + ${h.bonus}% bonus</b></div>`).join(''):[0,1,2].map(i=>`<div class="row"><span>FY 208${2-i}/${3-i}</span><b>${Math.max(0,s.div-i*2)}% dividend (sample)</b></div>`).join('');
+let floor='';const brokers=[58,34,45,49,17,62,28,71];
+for(let i=0;i<6;i++){const q=[100,200,500,1000,300,150][Math.floor(rnd()*6)];
+floor+=`<div class="row"><span>Buyer ${brokers[Math.floor(rnd()*8)]} ← Seller ${brokers[Math.floor(rnd()*8)]}</span><span>${q} kitta @ Rs ${s.p+Math.round((rnd()-0.5)*6)}</span></div>`}
+const news=NEWS.filter(n=>n.sym===s.s);
+return `<h3>Price history (sample)</h3>${rows}
+<h3>Dividend history${s.divHist?' (real)':''}</h3>${divs}
+<h3>Floorsheet — latest trades (sample)</h3>${floor}
+<h3>Company news</h3>${news.length?news.map(n=>`<div class="card"><div class="name" style="line-height:1.5">${n.t}</div><div class="muted">${n.src} · ${n.time}</div></div>`).join(''):'<p class="small">No recent company news in sample feed.</p>'}`}
+
+
+function toggleChat(open){$('chatpanel').style.display=open?'block':'none';
+if(open)setTimeout(()=>$('chatin').focus(),80)}
+function initChat(){if($('chatmsgs').children.length)return;
+addMsg('bot','Namaste! Ask me about any NEPSE stock — for example:\n“I want to buy HDL, what should I do?”\n\nI will answer honestly from real data: price, Investment/Trading scores, genuine reasons, risks, and a safe plan. I never promise guaranteed profit.')}
+function addMsg(who,text){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;
+$('chatmsgs').appendChild(d);$('chatmsgs').scrollTop=$('chatmsgs').scrollHeight}
+function askQuick(t){$('chatin').value=t;sendChat()}
+function sendChat(){const t=$('chatin').value.trim();if(!t)return;$('chatin').value='';
+addMsg('me',t);lastQuestion=t;setTimeout(()=>addMsg('bot',answerChat(t)),350)}
+function findStocks(text){const up=' '+text.toUpperCase()+' ';const found=[];
+STOCKS.forEach(st=>{if(up.includes(' '+st.s+' ')||up.includes(' '+st.s+',')||up.includes(' '+st.s+'?'))found.push(st)});
+if(!found.length){const low=text.toLowerCase();
+STOCKS.forEach(st=>{const first=st.n.toLowerCase().split(' ')[0];
+if(first.length>4&&low.includes(first))found.push(st)})}
+return[...new Map(found.map(x=>[x.s,x])).values()]}
+function rankOf(st,mode){return[...STOCKS].sort((a,b)=>b[mode]-a[mode]).findIndex(x=>x.s===st.s)+1}
+function verdict(st){const best=Math.max(st.inv,st.trd);
+if(best>=78)return'🟢 Stronger-probability setup — but still not sure-shot.';
+if(best>=65)return'🟡 Decent setup — buy only with a plan and stop-loss.';
+if(best>=52)return'🟠 Weak-to-average setup — waiting may be smarter.';
+return'🔴 Weak setup right now — honestly, I would not rush to buy.'}
+let lastQuestion='';
+function stockAnswer(st,intent){
+const ri=rankOf(st,'inv'),rt=rankOf(st,'trd');
+const stop=Math.round(st.p*0.93),target=Math.round(st.p*1.12);
+let plan='';const bm=lastQuestion.match(/(?:rs\.?|budget(?: is)?|invest)\s*([0-9][0-9,]{3,})/i);
+if(bm){const budget=parseInt(bm[1].replace(/,/g,''));const alloc=Math.round(budget*0.2);
+const units=Math.floor(alloc/st.p);
+plan='With budget Rs '+budget.toLocaleString('en-IN')+': honest position size for one stock is about 20% = Rs '+alloc.toLocaleString('en-IN')+', which is about '+units+' units of '+st.s+' at Rs '+st.p+'. Keep the rest diversified/cash.\n\n' }
+if(intent==='sell')plan=`If you already hold it: check your buy price in My Stocks. If profit is good and Trading score is falling, booking partial profit is reasonable. If Investment score is strong and you are long-term, holding with a review date is also reasonable.`;
+else plan=`Honest plan if you still want it:\n• Do not put all money in one stock. Keep this position small (example: max 10–20% of your portfolio).\n• Example risk plan only: entry near Rs ${st.p}, stop-loss idea Rs ${stop} (-7%), first target idea Rs ${target} (+12%). Adjust to your own risk.\n• Buy in parts (e.g. 50% now, 50% if price dips or confirms), not all at once in excitement.\n• Tell me your budget and time (trading days/weeks or investment months/years) and I will calculate exact units and risk.`;
+return `${st.n} (${st.s}) — ${st.sec}
+Price: Rs ${st.p} (${st.chg>=0?'+':''}${st.chg.toFixed(2)}% today)
+Investment score: ${st.inv}/100 (rank #${ri} of ${STOCKS.length})
+Trading score: ${st.trd}/100 (rank #${rt} of ${STOCKS.length})
+${st.eps?`EPS: Rs ${st.eps} · P/E: ${st.pe||'—'} · ROE: ~${st.roe}%`:''}
+
+${verdict(st)}
+
+Why (genuine reasons):
+${st.why}
+Candlestick/day signal: ${st.candle}
+
+What can go wrong:
+${st.risk}
+
+${plan}
+
+This is education from data, not personal financial advice and never guaranteed profit. Final decision is yours — buy/sell through your broker TMS.`}
+function answerChat(text){
+const low=text.toLowerCase(),found=findStocks(text);
+const intent=/sell|exit|book profit/.test(low)?'sell':/buy|invest|purchase|should i/.test(low)?'buy':'info';
+if(found.length>=2){const[a,b]=found;
+return `Honest comparison:\n\n${a.s}: Rs ${a.p}, Investment ${a.inv}/100 (#${rankOf(a,'inv')}), Trading ${a.trd}/100 (#${rankOf(a,'trd')})\n${b.s}: Rs ${b.p}, Investment ${b.inv}/100 (#${rankOf(b,'inv')}), Trading ${b.trd}/100 (#${rankOf(b,'trd')})\n\nFor long-term investment, ${a.inv>=b.inv?a.s:b.s} looks stronger on our score. For short-term trading, ${a.trd>=b.trd?a.s:b.s} looks stronger.\n\nAsk “buy ${a.s}?” or “buy ${b.s}?” for full reasons and risks. No stock is guaranteed.`}
+if(found.length===1)return stockAnswer(found[0],intent);
+if(/dividend|income/.test(low)&&!found.length){const top=[...STOCKS].filter(x=>x.dvd!==undefined&&!/mutual/i.test(x.sec)).sort((a,b)=>b.dvd-a.dvd).slice(0,5);
+return 'Top 5 Dividend stocks right now (dividend strength first):\n'+top.map((x,i)=>`${i+1}. ${x.s} — Dividend ${x.dvd}/100, Rs ${x.p}${x.cashDiv?', cash Rs '+x.cashDiv+'/share ('+(x.cashDiv/x.p*100).toFixed(2)+'% yield)':''}`).join('\n')+'\n\nHonest note: dividend is not guaranteed every year and price can fall after book-close. Ask “buy '+top[0].s+' for dividend?” for full reasons.'}
+if(/top|best/.test(low)&&/trad/.test(low)){const top=[...STOCKS].sort((a,b)=>b.trd-a.trd).slice(0,5);
+return 'Top 5 Trading setups right now (highest probability first):\n'+top.map((x,i)=>`${i+1}. ${x.s} — ${x.trd}/100, Rs ${x.p} (${x.chg>=0?'+':''}${x.chg.toFixed(2)}%)`).join('\n')+'\n\nAsk about any one, e.g. “buy '+top[0].s+'?” for honest reasons and risks.'}
+if(/top|best|invest/.test(low)){const top=[...STOCKS].sort((a,b)=>b.inv-a.inv).slice(0,5);
+return 'Top 5 Investment stocks right now (highest probability first):\n'+top.map((x,i)=>`${i+1}. ${x.s} — ${x.inv}/100, Rs ${x.p} (${x.chg>=0?'+':''}${x.chg.toFixed(2)}%)`).join('\n')+'\n\nAsk about any one, e.g. “buy '+top[0].s+'?” for honest reasons and risks.'}
+if(/how much|budget|amount|unit/.test(low))
+return 'Honest rule first: invest only money you will not need soon, and never all in one stock.\n\nSimple beginner plan:\n• Keep emergency money separate.\n• One stock: maximum 10–20% of portfolio.\n• Risk per trade: 1–2% of capital.\n\nTell me like this: “My budget is Rs 50000, I want to buy HDL for investment” — I will calculate units, position size and stop-loss risk for you.';
+const budget=text.match(/(?:rs\.?|npr)?\s*([0-9][0-9,]{3,})/i);
+if(budget&&found.length===0)return 'I found your budget but not the stock. Ask like: “My budget is Rs '+budget[1]+', I want to buy HDL” and I will calculate units and risk honestly.';
+return 'I can answer honestly about any NEPSE stock. Try:\n• “I want to buy HDL, what should I do?”\n• “Compare NABIL and NIMB”\n• “Top 5 stocks for investment”\n• “Should I sell NABIL?”\n\nUse the exact symbol if possible. I use real price/score data and always show risks — never guaranteed profit.'}
+
+let editMy=-1;
+function myPrice(m){const st=STOCKS.find(x=>x.s===m.sym);return st?st.p:m.cur}
+function addMy(){const name=$('my-name').value.trim(),sym=$('my-sym').value.trim().toUpperCase(),
+units=parseFloat($('my-units').value),buy=parseFloat($('my-buy').value);let cur=parseFloat($('my-cur').value);
+const st=STOCKS.find(x=>x.s===sym);if(st&&!cur)cur=st.p;
+if(!name||!units||units<1||!buy||buy<1||!cur||cur<1)return toast('Enter company, units, buy price and current price');
+const item={name,sym,units,buy,cur};
+if(editMy>=0){state.myStocks[editMy]=item;editMy=-1;toast('Stock updated')}
+else{state.myStocks.push(item);toast('Added to My Stocks')}
+saveState();['my-name','my-sym','my-units','my-buy','my-cur'].forEach(id=>$(id).value='');renderMy()}
+function editMyStock(i){const m=state.myStocks[i];editMy=i;$('my-name').value=m.name;$('my-sym').value=m.sym;
+$('my-units').value=m.units;$('my-buy').value=m.buy;$('my-cur').value=myPrice(m);
+window.scrollTo(0,0);toast('Edit above, then tap Add to My Stocks')}
+function delMy(i){state.myStocks.splice(i,1);saveState();renderMy();toast('Removed from My Stocks')}
+function renderMy(){if(!state)return;const list=state.myStocks||[];
+let total=0,invested=0;list.forEach(m=>{total+=m.units*myPrice(m);invested+=m.units*m.buy});
+const pl=total-invested;
+const expDiv=list.reduce((a,m)=>{const st=STOCKS.find(x=>x.s===m.sym);return a+(st&&st.cashDiv?m.units*st.cashDiv:0)},0);
+$('my-total').textContent=fmt(total);$('my-count').textContent=list.length+' stock'+(list.length===1?'':'s')+' · '+list.reduce((a,m)=>a+m.units,0)+' units';
+$('my-pl').innerHTML='<span class="'+(pl>=0?'up':'down')+'">'+(pl>=0?'+':'')+fmt(pl)+'</span>';
+$('my-invested').textContent='Invested '+fmt(invested)+(invested?' · '+(pl/invested*100).toFixed(1)+'%':'')+(expDiv?' · Expected cash dividend ~'+fmt(expDiv)+'/yr if last repeats':'');
+$('my-list').innerHTML=list.length?list.map((m,i)=>{const cur=myPrice(m),val=m.units*cur,inv=m.units*m.buy,p2=val-inv,alloc=total?val/total*100:0;
+return `<div class="card"><div class="row" style="border:0;padding-top:0"><span><b>${esc(m.name)}</b> <span class="muted">${esc(m.sym||'')}</span></span><b>${fmt(val)}</b></div>
+<div class="row"><span>Units (kitta)</span><b>${m.units}</b></div>
+<div class="row"><span>Buy price</span><span>Rs ${m.buy}</span></div>
+<div class="row"><span>Current price</span><span>Rs ${cur}</span></div>
+<div class="row"><span>Invested</span><span>${fmt(inv)}</span></div>
+<div class="row"><span>Profit / loss</span><b class="${p2>=0?'up':'down'}">${p2>=0?'+':''}${fmt(p2)} (${inv?(p2/inv*100).toFixed(1):0}%)</b></div>
+<div class="row"><span>Share of portfolio</span><span>${alloc.toFixed(1)}%</span></div>
+<div class="bar"><i style="width:${alloc}%"></i></div>
+<div class="grid"><button class="ghost" style="margin:0" onclick="editMyStock(${i})">Edit</button>
+<button class="ghost" style="margin:0" onclick="delMy(${i})">Remove</button></div></div>`}).join('')
+:'<div class="card small">No stocks listed yet. Add your first stock above — company, units and buy price — and your valuation will appear here.</div>'}
+
+
+let LIVE=false;
+const DATA_BASE='https://raw.githubusercontent.com/Shubhamnpk/yonepse/main';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function scoreReal(x){
+ const mom=clamp(12.5+x.percent_change*2.2,0,25);
+ const vol=clamp(Math.log10((x.volume||0)+1)*3.4,0,20);
+ const turn=clamp(Math.log10((x.turnover||0)+1)*2.1,0,20);
+ const range=(x.high-x.low)||1,pos=clamp((x.ltp-x.low)/range,0,1);
+ const candleF=clamp(4+pos*11,0,15);
+ const room=clamp(10-Math.abs(x.percent_change)*0.7,2,10);
+ const liq=clamp(Math.log10((x.trades||0)+1)*3.6,0,10);
+ const tf=[mom,vol,turn,candleF,room,liq].map(v=>Math.round(v));
+ const size=clamp(Math.log10((x.market_cap||0)+1)*2.6,0,25);
+ const f=[Math.round(size),Math.round(liq*1.2),10,5,Math.round(clamp(15-Math.abs(x.percent_change)*1.2,3,15)),Math.round(liq)];
+ return{tf,f,trd:tf.reduce((a,b)=>a+b,0),inv:f.reduce((a,b)=>a+b,0),pos}}
+async function refreshData(){$('refreshnote').textContent='Refreshing…';await loadLive();setInterval(()=>{if(!document.hidden)loadLive()},15*60*1000);/* auto-refresh real data every 15 min while open */$('refreshnote').textContent='Refreshed '+new Date().toLocaleTimeString()}
+async function loadLive(){
+ try{
+  const [stocksRes,secRes,idxRes]=await Promise.all([
+   fetch(DATA_BASE+'/data/nepse_data.json'),fetch(DATA_BASE+'/data/other/securities.json'),
+   fetch(DATA_BASE+'/data/market/indices.json')]);
+  const raw=await stocksRes.json(),secs=await secRes.json(),idx=await idxRes.json();
+  const sector={};secs.forEach(x=>sector[x.symbol]=x.sectorName||'NEPSE');
+  STOCKS=raw.filter(x=>x.ltp>0).map(x=>{const sc=scoreReal(x);return{
+   s:x.symbol,n:x.name,sec:sector[x.symbol]||'NEPSE',p:x.ltp,chg:x.percent_change||0,
+   inv:sc.inv,trd:sc.trd,eps:0,pe:0,roe:0,div:0,f:sc.f,tf:sc.tf,
+   candle:sc.pos>0.75?'Closing near day high — buyers in control':sc.pos<0.25?'Closing near day low — sellers in control':'Closing mid-range — indecision',
+   why:`Real market data: ${x.percent_change>=0?'+':''}${(x.percent_change||0).toFixed(2)}% today, volume ${(x.volume||0).toLocaleString('en-IN')} shares, turnover Rs ${Math.round(x.turnover||0).toLocaleString('en-IN')}, ${x.trades||0} trades. Score is provisional until fundamentals load.`,
+   risk:'Real prices move fast. Provisional score uses price/volume only — check fundamentals, news and your risk limit before any decision.'}});
+  const nepse=idx.find(x=>x.index==='NEPSE Index');
+  if(nepse){index=nepse.currentValue;$('index').textContent=index.toLocaleString('en-IN');
+   $('indexchg').innerHTML=`<span class="${nepse.perChange>=0?'up':'down'}">${nepse.perChange>=0?'+':''}${nepse.perChange}%</span>`}
+  LIVE=true;
+  const upd=raw[0]&&raw[0].last_updated?new Date(raw[0].last_updated).toLocaleString():'';
+  $('datalabel').textContent='REAL NEPSE DATA · '+STOCKS.length+' stocks · updated '+upd+' · source: NEPSE via YONEPSE (beta)';
+  if(user){const secsList=[...new Set(STOCKS.map(x=>x.sec))].sort();
+   $('sector').innerHTML='<option value="">All sectors</option>'+secsList.map(x=>`<option>${x}</option>`).join('');
+   render();renderHome();renderWatch();renderWish();renderMy();renderPaper()}
+  loadFundamentals();loadNews();loadDividends();
+ }catch(e){$('datalabel').textContent='SAMPLE DATA — live feed unreachable, showing demo stocks'}}
+async function loadFundamentals(){
+ try{const res=await fetch(DATA_BASE+'/data/company/financials.json');const fin=await res.json();
+  const map={};fin.forEach(c=>{const r=(c.reports||[])[0];if(r)map[c.symbol]=r});
+  STOCKS.forEach(st=>{const r=map[st.s];if(!r)return;
+   st.eps=r.eps||0;st.pe=r.pe||0;st.roe=r.net_worth_per_share?+(st.eps/r.net_worth_per_share*100).toFixed(1):0;
+   const epsF=clamp(st.eps*0.55,0,25),roeF=clamp(st.roe*0.75,0,15),
+   valF=st.pe>0?clamp(24-st.pe*0.55,2,20):8,divF=st.div?clamp(st.div,0,15):5,
+   safeF=r.net_worth_per_share?clamp(r.net_worth_per_share/14,3,15):8,liqF=st.f[5];
+   st.f=[epsF,roeF,valF,divF,safeF,liqF].map(v=>Math.round(v));
+   st.inv=st.f.reduce((a,b)=>a+b,0);
+   st.why=`Real data: EPS Rs ${st.eps}, P/E ${st.pe||'—'}, ROE ~${st.roe}%, net worth/share Rs ${r.net_worth_per_share||'—'}. Today ${st.chg>=0?'+':''}${st.chg.toFixed(2)}% with volume from live feed. Higher score = more good signs, not guaranteed profit.`});
+  if(user){render();renderWatch()}
+ }catch(e){}}
+async function loadNews(){
+ try{const res=await fetch(DATA_BASE+'/data/notify/notices.json');const d=await res.json();
+  const items=(d.general||[]).slice(0,8);
+  if(items.length){NEWS=items.map(n=>({t:(n.title||'NEPSE notice').replace(/\s+/g,' ').trim(),
+   src:'NEPSE notice',time:'',sym:''}));
+   if(user)renderHome()}
+ }catch(e){}}
+async function loadDividends(){
+ try{const res=await fetch(DATA_BASE+'/data/dividend/history.json');const d=await res.json();
+  const bySym={};d.records.forEach(r=>{const sym=d.symbols[r[0]];if(!sym)return;
+   (bySym[sym]=bySym[sym]||[]).push({bonus:parseFloat(String(r[1]).replace(/,/g,''))||0,cash:parseFloat(String(r[2]).replace(/,/g,''))||0,
+   total:parseFloat(String(r[3]).replace(/,/g,''))||0,announce:r[4],bookclose:r[5],fy:r[6]})});
+  STOCKS.forEach(st=>{const hist=(bySym[st.s]||[]).sort((a,b)=>String(b.fy).localeCompare(String(a.fy)));
+   if(!hist.length){st.dvd=0;st.dvf=[0,0,0,0,Math.round(st.inv*0.15)];return}
+   const latest=hist[0],years=hist.filter(h=>h.total>0).length;
+   const recent=hist.slice(0,5),avgTotal=recent.reduce((a,h)=>a+h.total,0)/recent.length;
+   st.div=latest.total;st.cashDiv=latest.cash;st.bonusDiv=latest.bonus;st.divHist=hist;
+   st.divInfo=`${latest.total}% total (${latest.cash}% cash + ${latest.bonus}% bonus) for FY ${latest.fy}, paid/announced in ${years} recorded years`;
+   const cashYield=latest.cash/st.p*100;
+   const yF=clamp(cashYield*6,0,30),tF=clamp(avgTotal*0.8,0,20),
+   cF=clamp(years*1.6,0,20),eF=st.eps?clamp(st.eps/Math.max(latest.total,1)*8,0,15):7,
+   sF=clamp(st.inv*0.15,0,15);
+   st.dvf=[yF,tF,cF,eF,sF].map(v=>Math.round(v));st.dvd=st.dvf.reduce((a,b)=>a+b,0)});
+  if(user){render();renderWatch()}
+ }catch(e){}}
+
+loadLive();
+
+
+
+let THEME=localStorage.getItem('nepora_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+function applyTheme(){document.documentElement.dataset.theme=THEME;
+ document.querySelector('meta[name="theme-color"]').content=THEME==='light'?'#f7f2e7':'#071a12';
+ document.querySelectorAll('[id^="theme-"]').forEach(b=>b.classList.toggle('on',b.id.startsWith('theme-'+THEME)))}
+function setTheme(t){THEME=t;localStorage.setItem('nepora_theme',t);applyTheme()}
+applyTheme();
+let LANG=localStorage.getItem('nepora_lang')||'en';
+const NE={
+'PROOF BEFORE PROFIT · WORKING NAME':'नाफा अघि प्रमाण · कार्य नाम',
+'Start investing with reasons, not rumours.':'हल्ला होइन, कारणसहित लगानी सुरु गर्नुहोस्।',
+'See higher-probability stocks for Investment and Trading — with why, risk, and proof shown. Never guaranteed profit.':'लगानी र ट्रेडिङका लागि बढी सम्भावना भएका सेयर हेर्नुहोस् — किन, जोखिम र प्रमाणसहित। नाफा कहिल्यै ग्यारेन्टी हुँदैन।',
+'Your name (for new account)':'तपाईंको नाम (नयाँ खाताका लागि)','Email':'इमेल','Password':'पासवर्ड',
+'Create free account':'नि:शुल्क खाता बनाउनुहोस्','Sign in':'साइन इन','Try demo instantly':'डेमो तुरुन्त हेर्नुहोस्',
+'Namaste,':'नमस्ते,','NEPSE Index':'नेप्से सूचकांक','Paper portfolio':'अभ्यास पोर्टफोलियो','Practice money':'अभ्यास रकम',
+'Market updates':'बजार अपडेट','Refresh real data':'वास्तविक डेटा ताजा गर्नुहोस्','Stock news':'सेयर समाचार',
+'Sample news for design review — real news feed connects with live data.':'समाचार फिड वास्तविक डेटासँग जोडिएको छ।',
+'Learn: investing basics & calculators':'सिक्नुहोस्: लगानी आधारभूत र क्याल्कुलेटर',
+'Best for Investment':'लगानीका लागि उत्कृष्ट','Best for Trading':'ट्रेडिङका लागि उत्कृष्ट',
+'Search company or sector…':'कम्पनी वा क्षेत्र खोज्नुहोस्…','All sectors':'सबै क्षेत्र',
+'Highest probability first':'बढी सम्भावना पहिले',
+'Score = how many good signs a stock has (0–100). Higher = higher probability, never guaranteed. Tap a stock to see the proof.':'स्कोर = सेयरमा कति राम्रा संकेत छन् (०–१००)। बढी स्कोर = बढी सम्भावना, ग्यारेन्टी होइन। प्रमाण हेर्न सेयर थिच्नुहोस्।',
+'Watch — all stocks':'हेर्नुहोस् — सबै सेयर',
+'Tap any stock for full history, news, dividend, floorsheet and analysis.':'पूर्ण इतिहास, समाचार, लाभांश, फ्लोरसिट र विश्लेषणका लागि सेयर थिच्नुहोस्।',
+'Search company, symbol or sector…':'कम्पनी, सिम्बोल वा क्षेत्र खोज्नुहोस्…',
+'My Stocks':'मेरा सेयर','Wishlist':'इच्छा सूची','Price alerts':'मूल्य अलर्ट','Portfolio':'पोर्टफोलियो',
+'Total valuation':'कुल मूल्यांकन','Total profit / loss':'कुल नाफा / घाटा','Add your stock':'आफ्नो सेयर थप्नुहोस्',
+'Company name (e.g. Himal Bank)':'कम्पनीको नाम','Symbol (e.g. HIMB) — optional':'सिम्बोल (ऐच्छिक)',
+'Units (kitta)':'कित्ता','Buy price per unit (Rs)':'किनेको मूल्य प्रति कित्ता (रु)',
+'Current price per unit (Rs) — auto if symbol matches':'हालको मूल्य प्रति कित्ता (रु)',
+'Add to My Stocks':'मेरा सेयरमा थप्नुहोस्','Practice trading (virtual Rs 1,00,000)':'अभ्यास ट्रेडिङ (भर्चुअल रु १,००,०००)',
+'Paper trading':'अभ्यास ट्रेडिङ','Your holdings':'तपाईंका होल्डिङ','History':'इतिहास',
+'Learn in 2 minutes':'२ मिनेटमा सिक्नुहोस्','Risk calculator':'जोखिम क्याल्कुलेटर','SIP calculator':'SIP क्याल्कुलेटर',
+'Profile':'प्रोफाइल','Name':'नाम','Plan':'योजना','Free':'नि:शुल्क','Sign out':'साइन आउट',
+'Home':'गृह','Ideas':'विचार','Watch':'हेर्नुहोस्','Me':'म',
+'Top gainers':'शीर्ष बढ्ने','Top losers':'शीर्ष घट्ने',
+'Score breakdown — the proof':'स्कोर विवरण — प्रमाण','Fundamentals':'आधारभूत विवरण',
+'Why for Investing:':'लगानीका लागि किन:','Why for Trading:':'ट्रेडिङका लागि किन:',
+'Why probability is higher:':'सम्भावना किन बढी छ:','What can go wrong:':'के गलत हुन सक्छ:',
+'Dividend income calculator':'लाभांश आम्दानी क्याल्कुलेटर',
+'Amount you want to invest (Rs)':'लगानी गर्न चाहेको रकम (रु)',
+'Calculate expected dividend income':'अपेक्षित लाभांश आम्दानी हिसाब गर्नुहोस्',
+'Price history (sample)':'मूल्य इतिहास (नमुना)','Dividend history':'लाभांश इतिहास',
+'Floorsheet — latest trades (sample)':'फ्लोरसिट — पछिल्ला कारोबार (नमुना)','Company news':'कम्पनी समाचार',
+'Practice trade (virtual money)':'अभ्यास कारोबार (भर्चुअल रकम)','Quantity':'परिमाण',
+'Buy practice':'अभ्यास किन्नुहोस्','Sell practice':'अभ्यास बेच्नुहोस्',
+'Add to wishlist':'इच्छा सूचीमा थप्नुहोस्','Remove from wishlist':'इच्छा सूचीबाट हटाउनुहोस्',
+'Price alert':'मूल्य अलर्ट','Alert me at price (Rs)':'यो मूल्यमा अलर्ट दिनुहोस् (रु)','Set alert':'अलर्ट राख्नुहोस्',
+'← Back':'← पछाडि','Edit':'सम्पादन','Remove':'हटाउनुहोस्','Delete':'मेटाउनुहोस्',
+'ASK NEPORA':'NEPORA लाई सोध्नुहोस्','Honest reasons. No guaranteed profit.':'इमानदार कारण। नाफा ग्यारेन्टी छैन।',
+'Close':'बन्द गर्नुहोस्','Light':'उज्यालो','Dark':'अँध्यारो','Theme':'थिम','Personal Details':'व्यक्तिगत विवरण','Settings':'सेटिङ','Save personal details':'व्यक्तिगत विवरण बचत गर्नुहोस्','Phone number':'फोन नम्बर','City':'सहर','Price alerts':'मूल्य अलर्ट','App version':'एप संस्करण','Data source':'डेटा स्रोत','Name, phone, investor type, budget':'नाम, फोन, लगानीकर्ता प्रकार, बजेट','Language, theme, alerts, data':'भाषा, थिम, अलर्ट, डेटा','Free Plan':'नि:शुल्क योजना','Free Forever · Rs 0':'सधैं नि:शुल्क · रु ०','Free forever for everyone — no subscription, no hidden charges.':'सबैका लागि सधैं नि:शुल्क — सदस्यता छैन, लुकेको शुल्क छैन।','Send':'पठाउनुहोस्',
+'Ask… e.g. I want to buy HDL, what should I do?':'सोध्नुहोस्… जस्तै: म HDL किन्न चाहन्छु, के गरूँ?',
+'Buy HDL?':'HDL किन्ने?','Top investment':'शीर्ष लगानी','Top trading':'शीर्ष ट्रेडिङ',
+'Compare stocks':'सेयर तुलना','How much to invest?':'कति लगानी गर्ने?',
+'Long-term company strength':'दीर्घकालीन कम्पनी शक्ति','Short-term price setup':'छोटो अवधिको मूल्य अवस्था',
+'tap for proof':'प्रमाण हेर्न थिच्नुहोस्','Overall rank':'समग्र स्थान',
+'Lower risk':'कम जोखिम','Medium risk':'मध्यम जोखिम','Higher risk':'बढी जोखिम',
+'No stocks match. Try clearing search/filter.':'सेयर भेटिएन। खोज खाली गर्नुहोस्।',
+'Wishlist empty. Open any stock in Watch and tap Add to wishlist.':'इच्छा सूची खाली छ। हेर्नुहोस् ट्याबबाट सेयर खोलेर थप्नुहोस्।',
+'No alerts yet. Set one from a stock page.':'अलर्ट छैन। सेयर पृष्ठबाट राख्नुहोस्।',
+'No stocks listed yet. Add your first stock above — company, units and buy price — and your valuation will appear here.':'अझै सेयर छैन। माथि कम्पनी, कित्ता र किनेको मूल्य थप्नुहोस्, मूल्यांकन यहाँ देखिन्छ।'
+};
+function applyLang(){
+ document.documentElement.lang=LANG==='ne'?'ne':'en';
+ document.querySelectorAll('.langseg button').forEach(b=>b.classList.toggle('on',b.id.startsWith('lang-'+LANG)));
+ if(LANG!=='ne')return;
+ const entries=Object.entries(NE).sort((a,b)=>b[0].length-a[0].length);
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{let t=n.nodeValue;if(!t||!t.trim())return;
+  entries.forEach(([en,ne])=>{if(t.includes(en))t=t.split(en).join(ne)});n.nodeValue=t});
+ document.querySelectorAll('input[placeholder]').forEach(i=>{
+  entries.forEach(([en,ne])=>{if(i.placeholder.includes(en))i.placeholder=i.placeholder.split(en).join(ne)})});
+}
+function setLang(l){if(l===LANG)return;LANG=l;localStorage.setItem('nepora_lang',LANG);location.reload()}
+function toggleLang(){setLang(LANG==='ne'?'en':'ne')}
+let langTimer=null;
+new MutationObserver(()=>{if(LANG!=='ne')return;clearTimeout(langTimer);langTimer=setTimeout(applyLang,120)})
+ .observe(document.body,{childList:true,subtree:true});
+applyLang();
+
+const sess=localStorage.getItem('nepora_session');if(sess)start(JSON.parse(sess));
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!localStorage.getItem('nepora_ioshint'))document.getElementById('ioshint').classList.remove('hidden');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
