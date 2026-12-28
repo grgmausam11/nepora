@@ -238,27 +238,27 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <input id="wq" placeholder="Search company, symbol or sector…" oninput="renderWatch()">
 <div id="allstocks"></div></div>
 
-<div id="view-paper" class="hidden"><h2><svg class="ic"><use href="#i-target"/></svg>Virtual Trading — Practice Arena</h2>
-<p class="small">Our game changer: learn trading with <b>Rs 1,00,000 virtual money</b> at real NEPSE prices. No real money, no real orders, no loss — only lessons.</p>
+<div id="view-paper" class="hidden"><h2><svg class="ic"><use href="#i-target"/></svg>Virtual Trading</h2>
+<p class="small">Practice trading with <b>fake Rs 1,00,000</b>. Share prices are real. <b>Your real money is never used.</b></p>
 <div class="card"><h3 style="margin-top:0">How it works</h3>
-<div class="row"><span><b>1 · Pick</b></span><span class="muted">Top Trading ideas below</span></div>
-<div class="row"><span><b>2 · Buy practice</b></span><span class="muted">~Rs 10,000 per stock</span></div>
-<div class="row"><span><b>3 · Track daily</b></span><span class="muted">Real prices update your P/L</span></div>
-<div class="row"><span><b>4 · Sell &amp; learn</b></span><span class="muted">See win/loss honestly</span></div></div>
-<h3>1 · Your practice account</h3>
-<div class="card"><div class="row"><span>Total value</span><b id="total"></b></div>
-<div class="row"><span>Cash ready to invest</span><b id="cash"></b></div>
-<div class="row"><span>Holdings value</span><b id="hval"></b></div></div>
+<div class="row"><span><b>1 · Choose a share</b></span><span class="muted">See today's top 5 below</span></div>
+<div class="row"><span><b>2 · Buy with practice money</b></span><span class="muted">Rs 10,000 at a time</span></div>
+<div class="row"><span><b>3 · Watch profit or loss</b></span><span class="muted">Prices update every day</span></div>
+<div class="row"><span><b>4 · Sell when you are ready</b></span><span class="muted">Learn from every trade</span></div></div>
+<h3>Your practice money</h3>
+<div class="card"><div class="row"><span>Total</span><b id="total"></b></div>
+<div class="row"><span>Cash left</span><b id="cash"></b></div>
+<div class="row"><span>Value of your shares</span><b id="hval"></b></div></div>
 <div id="paperstats" class="grid"></div>
-<div id="papercoach"></div>
-<h3>2 · Trade now — Top 5 Trading today</h3>
-<p class="small">Highest Trading score first. Tap a name to read why + risk before buying. Buy ~10k keeps one stock near 10% of your practice money — safe sizing.</p>
+<p class="small" style="text-align:center">Free · No payment · No broker needed · We never ask for your TMS or MeroShare password</p><div id="papercoach"></div>
+<h3>Buy practice shares — today's top 5</h3>
+<p class="small">Best score first. Tap a name to see <b>why</b> and <b>what can go wrong</b> before you buy.</p>
 <div id="quickbuy"></div>
 <button class="gold" onclick="go('ideas')">See all Top 30 Ideas</button>
-<h3>3 · Your holdings</h3><div id="holdings"></div>
-<h3>4 · Trade history &amp; lessons</h3><div id="history"></div>
-<p class="small">Honest limits: broker commission, taxes and price slippage are not simulated, so real trading results will be a little lower. Practice profit does not guarantee real profit.</p>
-<button class="ghost" onclick="resetPaper()">Reset practice account to Rs 1,00,000</button></div>
+<h3>Shares you own (practice)</h3><div id="holdings"></div>
+<h3>Your past trades</h3><div id="history"></div>
+<p class="small">Please note: real trading has small charges, so real profit may be a little less. Practice profit does not guarantee real profit.</p>
+<button class="ghost" onclick="resetPaper()">Start again with Rs 1,00,000</button></div>
 
 <div id="view-learn" class="hidden"><h2><svg class="ic"><use href="#i-book"/></svg>Learn in 2 minutes</h2>
 <details><summary>Investment vs Trading — what's the difference?</summary><p>Investment = strong company for months/years (profit, dividend, safety). Trading = price movement for days/weeks (trend, volume, candles). A great company can be a bad trade today, and a hot trade can be a weak company. That's why we score them separately.</p></details>
@@ -556,27 +556,27 @@ const hs=Object.entries(state.holdings);
 const invested=hs.reduce((a,[sym,h])=>a+h.qty*h.avg,0);
 const wins=state.history.filter(h=>h.side==='sell'&&h.pl>0).length,losses=state.history.filter(h=>h.side==='sell'&&h.pl<0).length;
 $('paperstats').innerHTML=
-`<div class="stat"><span>Total return</span><b class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${plp.toFixed(2)}%</b><small>${pl>=0?'+':''}${fmt(pl)} on Rs 1,00,000</small></div>`+
-`<div class="stat"><span>Invested</span><b>${fmt(invested)}</b><small>${hs.length} stock(s) · cash ${total?Math.round(state.cash/total*100):100}%</small></div>`+
-`<div class="stat"><span>Closed trades</span><b>${wins}W · ${losses}L</b><small>${state.history.length} total trades</small></div>`+
-`<div class="stat"><span>Lesson</span><b>${hs.length>=5?'Diversified':hs.length?'Building':'Start small'}</b><small>Max 10-20% in one stock</small></div>`;
+`<div class="stat"><span>Profit / loss</span><b class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${plp.toFixed(2)}%</b><small>${pl>=0?'+':''}${fmt(pl)} on Rs 1,00,000</small></div>`+
+`<div class="stat"><span>Money in shares</span><b>${fmt(invested)}</b><small>${hs.length} stock(s) · cash ${total?Math.round(state.cash/total*100):100}%</small></div>`+
+`<div class="stat"><span>Trades finished</span><b>${wins}W · ${losses}L</b><small>${state.history.length} total trades</small></div>`+
+`<div class="stat"><span>Safety</span><b>${hs.length>=5?'Good spread':hs.length?'Getting started':'Start small'}</b><small>Do not put all money in one share</small></div>`;
 const closed=state.history.filter(h=>h.side==='sell'&&h.pl!==undefined);
 const winRate=closed.length?Math.round(wins/closed.length*100):null;
 const biggest=hs.length?Math.max(...hs.map(([sym,h])=>{const x=STOCKS.find(y=>y.s===sym);return x&&hv?h.qty*x.p/hv*100:0})):0;
-const coach=!hs.length&&!closed.length?'Start with one Quick buy of ~Rs 10,000. Small first trade, big lesson — never put all Rs 1,00,000 in one stock.'
-:biggest>40?'Warning: one stock is '+Math.round(biggest)+'% of your holdings. In real trading that is dangerous — spread across 5+ stocks, max 10-20% each.'
-:closed.length&&winRate<40?'Your win rate is '+winRate+'%. Slow down: read Why + What can go wrong before every buy, and sell when your reason breaks — not on hope.'
-:hs.length<5?'Good start. Build toward 5 different stocks so one bad company cannot hurt your whole practice account.'
-:'Well spread across '+hs.length+' stocks'+(winRate!==null?' with '+winRate+'% win rate':'')+'. Keep position sizes small and review history weekly — that is how real traders improve.';
-$('papercoach').innerHTML=`<div class="good" style="margin-top:12px"><b>Coach:</b> ${coach}</div>`;
+const coach=!hs.length&&!closed.length?'Buy one share for Rs 10,000 first. Start small. Never put all your money in one share.'
+:biggest>40?'Too much money is in one share ('+Math.round(biggest)+'%). Buy a few different shares to stay safer.'
+:closed.length&&winRate<40?'Many trades lost money. Before buying, always read why and what can go wrong. Take your time.'
+:hs.length<5?'Good start. Try to own 5 different shares, so one bad share cannot hurt all your money.'
+:'You own '+hs.length+' different shares. Good. Keep each buy small and check your past trades every week.';
+$('papercoach').innerHTML=`<div class="good" style="margin-top:12px"><b>Simple tip:</b> ${coach}</div>`;
 const top=[...STOCKS].sort((a,b)=>b.trd-a.trd).slice(0,5);
-$('quickbuy').innerHTML=top.map((x,i)=>`<div class="stock"><div class="score">${x.trd}</div><div class="grow" onclick="detail('${x.s}')"><div class="name">#${i+1} ${x.n}</div><div class="muted">${x.s} · Rs ${x.p} · <span class="${x.chg>=0?'up':'down'}">${x.chg>=0?'+':''}${x.chg.toFixed(1)}% today · Trading ${x.trd}/100</span></div></div><button class="ghost" style="width:auto;padding:8px 12px" onclick="quickBuy('${x.s}')">Buy ~Rs 10k</button></div>`).join('');
+$('quickbuy').innerHTML=top.map((x,i)=>`<div class="stock"><div class="score">${x.trd}</div><div class="grow" onclick="detail('${x.s}')"><div class="name">#${i+1} ${x.n}</div><div class="muted">${x.s} · Rs ${x.p} · <span class="${x.chg>=0?'up':'down'}">${x.chg>=0?'+':''}${x.chg.toFixed(1)}% today · Trading ${x.trd}/100</span></div></div><button class="ghost" style="width:auto;padding:8px 12px" onclick="quickBuy('${x.s}')">Buy Rs 10,000</button></div>`).join('');
 $('holdings').innerHTML=hs.length?hs.map(([sym,h])=>{const s=STOCKS.find(x=>x.s===sym);if(!s)return'';const pl2=(s.p-h.avg)*h.qty,pp=h.avg?((s.p-h.avg)/h.avg*100):0,alloc=hv?Math.round(h.qty*s.p/hv*100):0;
 return`<div class="stock"><div class="grow" onclick="detail('${sym}')"><div class="name">${s.n}</div>
-<div class="muted">${h.qty} shares · avg Rs ${h.avg.toFixed(0)} · now Rs ${s.p} · ${alloc}% of holdings</div>
+<div class="muted">${h.qty} shares · bought at Rs ${h.avg.toFixed(0)} · now Rs ${s.p}</div>
 <div class="muted">Value ${fmt(h.qty*s.p)}</div></div>
-<div style="text-align:right"><b class="${pl2>=0?'up':'down'}">${pl2>=0?'+':''}${fmt(pl2)} (${pp>=0?'+':''}${pp.toFixed(1)}%)</b><br><button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellHalf('${sym}')">Sell half</button> <button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellAll('${sym}')">Sell all</button></div></div>`}).join(''):'<div class="card small">No holdings yet. Use Quick buy above or open a stock and tap Buy practice.</div>';
-$('history').innerHTML=state.history.length?state.history.slice(0,15).map(h=>`<div class="row"><span><b class="${h.side==='buy'?'up':'down'}">${h.side.toUpperCase()}</b> ${h.q} ${h.sym} @ Rs ${h.price}${h.pl!==undefined?' · P/L '+(h.pl>=0?'+':'')+fmt(h.pl):''}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No practice trades yet.</p>'}
+<div style="text-align:right"><b class="${pl2>=0?'up':'down'}">${pl2>=0?'+':''}${fmt(pl2)} (${pp>=0?'+':''}${pp.toFixed(1)}%)</b><br><button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellHalf('${sym}')">Sell half</button> <button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellAll('${sym}')">Sell all</button></div></div>`}).join(''):'<div class="card small">You own no shares yet. Buy one from the top 5 above.</div>';
+$('history').innerHTML=state.history.length?state.history.slice(0,15).map(h=>`<div class="row"><span><b class="${h.side==='buy'?'up':'down'}">${h.side.toUpperCase()}</b> ${h.q} ${h.sym} @ Rs ${h.price}${h.pl!==undefined?' · P/L '+(h.pl>=0?'+':'')+fmt(h.pl):''}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No trades yet. Your first buy will show here.</p>'}
 function resetPaper(){if(!confirm('Reset practice account? Holdings and history will be cleared.'))return;state.cash=100000;state.holdings={};state.history=[];saveState();renderPaper();toast('Practice account reset to Rs 1,00,000')}
 function renderWatch(){const q=($('wq')?$('wq').value:'').toLowerCase();
 const list=STOCKS.filter(x=>x.n.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q));
