@@ -249,13 +249,13 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <div class="card"><div class="row"><span>Total</span><b id="total"></b></div>
 <div class="row"><span>Cash left</span><b id="cash"></b></div>
 <div class="row"><span>Value of your shares</span><b id="hval"></b></div></div>
+<h3>Your holdings</h3><div id="holdings"></div>
 <div id="paperstats" class="grid"></div>
 <p class="small" style="text-align:center">Free · No payment · No broker needed · We never ask for your TMS or MeroShare password</p><div id="papercoach"></div>
 <h3>Buy practice shares — today's top 5</h3>
 <p class="small">Best score first. Tap a name to see <b>why</b> and <b>what can go wrong</b> before you buy.</p>
 <div id="quickbuy"></div>
 <button class="gold" onclick="go('ideas')">See all Top 30 Ideas</button>
-<h3>Shares you own (practice)</h3><div id="holdings"></div>
 <h3>Your past trades</h3><div id="history"></div>
 <p class="small">Please note: real trading has small charges, so real profit may be a little less. Practice profit does not guarantee real profit.</p>
 <button class="ghost" onclick="resetPaper()">Start again with Rs 1,00,000</button></div>
@@ -575,7 +575,7 @@ $('holdings').innerHTML=hs.length?hs.map(([sym,h])=>{const s=STOCKS.find(x=>x.s=
 return`<div class="stock"><div class="grow" onclick="detail('${sym}')"><div class="name">${s.n}</div>
 <div class="muted">${h.qty} shares · bought at Rs ${h.avg.toFixed(0)} · now Rs ${s.p}</div>
 <div class="muted">Value ${fmt(h.qty*s.p)}</div></div>
-<div style="text-align:right"><b class="${pl2>=0?'up':'down'}">${pl2>=0?'+':''}${fmt(pl2)} (${pp>=0?'+':''}${pp.toFixed(1)}%)</b><br><button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellHalf('${sym}')">Sell half</button> <button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellAll('${sym}')">Sell all</button></div></div>`}).join(''):'<div class="card small">You own no shares yet. Buy one from the top 5 above.</div>';
+<div style="text-align:right"><b class="${pl2>=0?'up':'down'}">${pl2>=0?'+':''}${fmt(pl2)} (${pp>=0?'+':''}${pp.toFixed(1)}%)</b><br><button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellHalf('${sym}')">Sell half</button> <button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="sellAll('${sym}')">Sell all</button></div></div>`}).join(''):'<div class="card small">You own no shares yet. Buy one from the top 5 below.</div>';
 $('history').innerHTML=state.history.length?state.history.slice(0,15).map(h=>`<div class="row"><span><b class="${h.side==='buy'?'up':'down'}">${h.side.toUpperCase()}</b> ${h.q} ${h.sym} @ Rs ${h.price}${h.pl!==undefined?' · P/L '+(h.pl>=0?'+':'')+fmt(h.pl):''}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No trades yet. Your first buy will show here.</p>'}
 function resetPaper(){if(!confirm('Reset practice account? Holdings and history will be cleared.'))return;state.cash=100000;state.holdings={};state.history=[];saveState();renderPaper();toast('Practice account reset to Rs 1,00,000')}
 function renderWatch(){const q=($('wq')?$('wq').value:'').toLowerCase();
