@@ -220,7 +220,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <div class="card" style="cursor:pointer" onclick="go('myvirtual')"><div class="row"><span><b>Virtual Trading</b><div class="muted" id="my-virtual-sum">Practice with fake Rs 1,00,000</div></span><span style="font-size:22px">›</span></div></div>
 </div>
 
-<div id="view-myportfolio" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="go('my')">← Back to My Stocks</button><h2>My Portfolio</h2>
+<div id="view-myportfolio" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back to My Stocks</button><h2>My Portfolio</h2>
 <div class="grid" style="margin-top:12px">
 <div class="stat"><div class="muted">Total valuation</div><b id="my-total">Rs 0</b><div class="muted" id="my-count">0 stocks</div></div>
 <div class="stat"><div class="muted">Total profit / loss</div><b id="my-pl">Rs 0</b><div class="muted" id="my-invested">Invested Rs 0</div></div>
@@ -236,10 +236,10 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <div id="my-list"></div>
 </div>
 
-<div id="view-mywishlist" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="go('my')">← Back to My Stocks</button><h2>My Wishlist</h2>
+<div id="view-mywishlist" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back to My Stocks</button><h2>My Wishlist</h2>
 <div id="watchlist"></div></div>
 
-<div id="view-myvirtual" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="go('my')">← Back to My Stocks</button><h2>Virtual Trading</h2>
+<div id="view-myvirtual" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back to My Stocks</button><h2>Virtual Trading</h2>
 <div class="card"><div class="row"><span>Virtual portfolio total</span><b id="my-virtual-total">Rs 1,00,000</b></div><div class="row"><span>Profit / loss</span><b id="my-virtual-pl">Rs 0</b></div><div class="row"><span>Shares you own (practice)</span><b id="my-virtual-count">0</b></div>
 <button class="gold" onclick="go('paper')">Open Virtual Trading</button></div></div>
 
@@ -248,7 +248,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <input id="wq" placeholder="Search company, symbol or sector…" oninput="renderWatch()">
 <div id="allstocks"></div></div>
 
-<div id="view-paper" class="hidden"><h2><svg class="ic"><use href="#i-target"/></svg>Virtual Trading</h2>
+<div id="view-paper" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back</button><h2><svg class="ic"><use href="#i-target"/></svg>Virtual Trading</h2>
 <p class="small">Practice trading with <b>fake Rs 1,00,000</b>. Share prices are real. <b>Your real money is never used.</b></p>
 <div class="card"><h3 style="margin-top:0">How it works</h3>
 <div class="row"><span><b>1 · Choose a share</b></span><span class="muted">See today's top 5 below</span></div>
@@ -271,7 +271,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <p class="small">Please note: real trading has small charges, so real profit may be a little less. Practice profit does not guarantee real profit.</p>
 <button class="ghost" onclick="resetPaper()">Start again with Rs 1,00,000</button></div>
 
-<div id="view-learn" class="hidden"><h2><svg class="ic"><use href="#i-book"/></svg>Learn in 2 minutes</h2>
+<div id="view-learn" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back</button><h2><svg class="ic"><use href="#i-book"/></svg>Learn in 2 minutes</h2>
 <details><summary>Investment vs Trading — what's the difference?</summary><p>Investment = strong company for months/years (profit, dividend, safety). Trading = price movement for days/weeks (trend, volume, candles). A great company can be a bad trade today, and a hot trade can be a weak company. That's why we score them separately.</p></details>
 <details><summary>What does the score mean?</summary><p>Score /100 shows how many good signs a stock has. Higher score = higher probability setup, <b>not</b> guaranteed profit. Always read “why” and “what can go wrong”.</p></details>
 <details><summary>EPS, P/E, ROE in simple words</summary><p><b>EPS</b> = profit per share. <b>P/E</b> = how expensive the share is vs profit. <b>ROE</b> = how well the company uses owners' money. Growing EPS + fair P/E + strong ROE = healthy.</p></details>
@@ -448,7 +448,9 @@ function saveProfile(){state.profile={phone:$('pf-phone').value.trim(),city:$('p
 function setAlerts(on){state.alertsOn=on;saveState();renderMe();toast(on?'Price alerts on':'Price alerts off')}
 async function shareApp(){const d={title:'NEPORA — Free Nepal Stock Ideas',text:'Free app: Top 30 Investment & Trading stocks with honest reasons. English + Nepali.',url:'https://grgmausam11.github.io/nepora/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('Link copied — share it anywhere')}}catch(e){}}
 function logout(){localStorage.removeItem('nepora_session');location.reload()}
-function go(v){['home','ideas','watch','my','myportfolio','mywishlist','myvirtual','paper','learn','me','detail'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+let curView='home';const navStack=[];
+function goBack(){go(navStack.pop()||'home',true)}
+function go(v,skipStack){if(!skipStack&&curView&&curView!==v)navStack.push(curView);curView=v;['home','ideas','watch','my','myportfolio','mywishlist','myvirtual','paper','learn','me','detail'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='my'&&['myportfolio','mywishlist','myvirtual'].includes(v))));
 if(v==='home')renderHome();if(v==='ideas')render();if(v==='my'||v==='myportfolio'){renderMy();renderWish();renderPaper()}if(v==='mywishlist')renderWish();if(v==='myvirtual')renderPaper();if(v==='watch')renderWatch();if(v==='paper')renderPaper();if(v==='me')renderMe();window.scrollTo(0,0)}
 function setMode(m){mode=m;['inv','trd'].forEach(x=>$('tab-'+x).classList.toggle('on',x===m));render()}
@@ -498,7 +500,7 @@ ${s.risk} Weakest sign right now: ${weak.f} (${weak.v}/${weak.m}). If that worse
 function detail(sym,fromIdeas){const s=STOCKS.find(x=>x.s===sym);if(s.dvd===undefined){s.dvd=Math.round((s.div||0)*2.2);s.dvf=[Math.round((s.div||0)*1.2),s.div||0,12,10,Math.round(s.inv*0.15)]}
 const sc=s[mode],factors=mode==='inv'?INV_F:mode==='trd'?TRD_F:DVD_F,vals=mode==='inv'?s.f:mode==='trd'?s.tf:s.dvf,max=mode==='inv'?[25,15,20,15,15,10]:mode==='trd'?[25,20,20,15,10,10]:[30,20,20,15,15];
 const watched=state.watch.includes(sym);
-$('view-detail').innerHTML=`<button class="ghost" onclick="go(detailOrigin)">← Back</button>
+$('view-detail').innerHTML=`<button class="ghost" onclick="goBack()">← Back</button>
 <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="score" style="width:72px;height:72px;font-size:22px">${sc}</div>
 <div><h2 style="margin:0">${s.n}</h2><div class="muted">${s.s} · ${s.sec} · ${riskLabel(sc)}</div>
 <b style="font-size:22px">Rs ${s.p}</b> <span class="${s.chg>=0?'up':'down'}">${s.chg>=0?'+':''}${s.chg.toFixed(1)}% today</span></div></div>
