@@ -227,9 +227,11 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 </div>
 <div class="card"><h3 style="margin-top:0">Add your stock</h3>
 <input id="my-name" list="company-list" autocomplete="off" placeholder="Company / Symbol — start typing (e.g. Himal or HBL)" oninput="companyPicked()"><datalist id="company-list"></datalist>
-<input id="my-units" type="number" min="1" placeholder="Units (kitta)">
+<div class="grid"><input id="my-units" type="number" min="1" placeholder="Units (kitta)">
+<input id="my-buy" type="number" min="1" placeholder="Buy price per unit (Rs)"></div>
+<input id="my-cur" type="number" min="1" placeholder="Current price per unit (Rs) — auto if symbol matches">
 <button class="gold" onclick="addMy()">Add to My Stocks</button>
-<p class="small" style="margin-top:8px">Price is live market LTP. Valuation updates automatically.</p></div>
+<p class="small" style="margin-top:8px">Tip: start typing company name or symbol and pick from the list — current price fills automatically.</p></div>
 <div id="my-list"></div>
 </div>
 
@@ -731,19 +733,17 @@ let editMy=-1;
 function myPrice(m){const st=STOCKS.find(x=>x.s===m.sym);return st?st.p:m.cur}
 function findCompany(v){v=(v||'').trim();const m=v.match(/\(([A-Za-z0-9]+)\)\s*$/);if(m){const x=STOCKS.find(y=>y.s===m[1].toUpperCase());if(x)return x}
 return STOCKS.find(x=>x.s===v.toUpperCase())||STOCKS.find(x=>x.n.toLowerCase()===v.toLowerCase())||STOCKS.find(x=>x.n.toLowerCase().startsWith(v.toLowerCase()))}
-function companyPicked(){}
+function companyPicked(){const st=findCompany($('my-name').value);if(st)$('my-cur').value=st.p}
 function addMy(){const raw=$('my-name').value.trim(),st0=findCompany(raw),name=st0?st0.n:raw,sym=st0?st0.s:'',
-units=parseFloat($('my-units').value);
-const old=editMy>=0?state.myStocks[editMy]:null;
-const cur=st0?st0.p:(old?old.cur:0),buy=old?old.buy:cur;
-if(!st0)return toast('Pick a company from the list');
-if(!units||units<1)return toast('Enter units');
+units=parseFloat($('my-units').value),buy=parseFloat($('my-buy').value);let cur=parseFloat($('my-cur').value);
+const st=st0;if(st&&!cur)cur=st.p;
+if(!name||!units||units<1||!buy||buy<1||!cur||cur<1)return toast('Enter company, units, buy price and current price');
 const item={name,sym,units,buy,cur};
 if(editMy>=0){state.myStocks[editMy]=item;editMy=-1;toast('Stock updated')}
 else{state.myStocks.push(item);toast('Added to My Stocks')}
-saveState();['my-name','my-units'].forEach(id=>$(id).value='');renderMy()}
+saveState();['my-name','my-units','my-buy','my-cur'].forEach(id=>$(id).value='');renderMy()}
 function editMyStock(i){const m=state.myStocks[i];editMy=i;$('my-name').value=m.sym?m.name+' ('+m.sym+')':m.name;
-$('my-units').value=m.units;
+$('my-units').value=m.units;$('my-buy').value=m.buy;$('my-cur').value=myPrice(m);
 window.scrollTo(0,0);toast('Edit above, then tap Add to My Stocks')}
 function delMy(i){state.myStocks.splice(i,1);saveState();renderMy();toast('Removed from My Stocks')}
 function renderMy(){if(!state)return;const dl=$('company-list');if(dl)dl.innerHTML=(LIVE?STOCKS:[]).map(x=>`<option value="${esc(x.n)} (${x.s})">`).join('');const list=state.myStocks||[];
