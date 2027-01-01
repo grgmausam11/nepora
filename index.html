@@ -433,7 +433,10 @@ function saveProfile(){state.profile={phone:$('pf-phone').value.trim(),city:$('p
  saveState();toast('Personal details saved')}
 function setAlerts(on){state.alertsOn=on;saveState();renderMe();toast(on?'Price alerts on':'Price alerts off')}
 async function shareApp(){const d={title:'NEPORA — Free Nepal Stock Ideas',text:'Free app: Top 30 Investment & Trading stocks with honest reasons. English + Nepali.',url:'https://grgmausam11.github.io/nepora/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('Link copied — share it anywhere')}}catch(e){}}
-function logout(){localStorage.removeItem('nepora_session');location.reload()}
+async function logout(){try{if(SUPABASE_CONFIG){const sb=await supa();await sb.auth.signOut()}}catch(e){}
+localStorage.removeItem('nepora_session');
+Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k));
+location.reload()}
 let curView='home';const navStack=[];
 function goBack(){go(navStack.pop()||'home',true)}
 function go(v,skipStack){if(!skipStack&&curView&&curView!==v)navStack.push(curView);curView=v;['home','ideas','watch','my','myportfolio','mywishlist','paper','learn','me','detail'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
