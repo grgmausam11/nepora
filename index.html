@@ -214,9 +214,9 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <div id="view-detail" class="hidden"></div>
 
 <div id="view-my" class="hidden"><h2><svg class="ic"><use href="#i-wallet"/></svg>My Stocks</h2>
-<p class="small">List the stocks you own — units and buy price — and see your total valuation, profit/loss and allocation. Saved in your account on this device.</p>
-<h3><svg class="ic"><use href="#i-star"/></svg>Wishlist</h3><div id="watchlist"></div>
-<div id="doctor"></div><h3><svg class="ic"><use href="#i-wallet"/></svg>Portfolio</h3>
+<p class="small">Tap any card to see it in detail.</p>
+<div class="card" style="cursor:pointer" onclick="toggleMy('my-portfolio-detail')"><div class="row"><span><b>My Portfolio</b><div class="muted" id="my-portfolio-sum">Your real stocks, units and valuation</div></span><span style="font-size:22px">›</span></div></div>
+<div id="my-portfolio-detail" class="hidden">
 <div class="grid" style="margin-top:12px">
 <div class="stat"><div class="muted">Total valuation</div><b id="my-total">Rs 0</b><div class="muted" id="my-count">0 stocks</div></div>
 <div class="stat"><div class="muted">Total profit / loss</div><b id="my-pl">Rs 0</b><div class="muted" id="my-invested">Invested Rs 0</div></div>
@@ -230,7 +230,13 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <button class="gold" onclick="addMy()">Add to My Stocks</button>
 <p class="small" style="margin-top:8px">Tip: if the symbol matches a stock in Ideas, current price updates automatically. Otherwise enter current price yourself and update it anytime with Edit.</p></div>
 <div id="my-list"></div>
-<button class="ghost" onclick="go('paper')">Practice trading (virtual Rs 1,00,000)</button></div>
+</div>
+<div class="card" style="cursor:pointer" onclick="toggleMy('my-wishlist-detail')"><div class="row"><span><b>My Wishlist</b><div class="muted" id="my-wishlist-sum">Stocks you are watching</div></span><span style="font-size:22px">›</span></div></div>
+<div id="my-wishlist-detail" class="hidden"><div id="watchlist"></div></div>
+<div class="card" style="cursor:pointer" onclick="toggleMy('my-virtual-detail')"><div class="row"><span><b>Virtual Trading</b><div class="muted" id="my-virtual-sum">Practice with fake Rs 1,00,000</div></span><span style="font-size:22px">›</span></div></div>
+<div id="my-virtual-detail" class="hidden"><div class="card"><div class="row"><span>Virtual portfolio total</span><b id="my-virtual-total">Rs 1,00,000</b></div><div class="row"><span>Profit / loss</span><b id="my-virtual-pl">Rs 0</b></div><div class="row"><span>Shares you own (practice)</span><b id="my-virtual-count">0</b></div>
+<button class="gold" onclick="go('paper')">Open Virtual Trading</button></div></div>
+</div>
 
 <div id="view-watch" class="hidden"><h2><svg class="ic"><use href="#i-chart"/></svg>Watch — all stocks</h2>
 <p class="small">Tap any stock for full history, news, dividend, floorsheet and analysis.</p>
@@ -556,7 +562,7 @@ function renderPaper(){if(!state)return;const{hv,total}=portfolio();
 $('cash').textContent=fmt(state.cash);$('hval').textContent=fmt(hv);$('total').textContent=fmt(total);
 $('pvalue').textContent=fmt(total);const pl=total-100000,plp=pl/1000;
 $('ppl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)} practice P/L</span>`;
-const hs=Object.entries(state.holdings);
+const hs=Object.entries(state.holdings);if($('my-virtual-total')){$('my-virtual-total').textContent=fmt(total);$('my-virtual-pl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)}</span>`;$('my-virtual-count').textContent=hs.length;$('my-virtual-sum').textContent=fmt(total)+' · '+(pl>=0?'+':'')+fmt(pl)+' practice P/L'}
 const invested=hs.reduce((a,[sym,h])=>a+h.qty*h.avg,0);
 const wins=state.history.filter(h=>h.side==='sell'&&h.pl>0).length,losses=state.history.filter(h=>h.side==='sell'&&h.pl<0).length;
 $('paperstats').innerHTML=
@@ -593,8 +599,9 @@ $('allstocks').innerHTML=(list.length?list.slice(0,100).map(x=>`<div class="stoc
 <div class="muted">Tap for history, news, dividend & floorsheet</div></div>
 <div style="text-align:right"><b>Rs ${x.p}</b><div class="${x.chg>=0?'up':'down'}">${x.chg>=0?'+':''}${x.chg.toFixed(1)}%</div></div></div>`).join('')
 :'<div class="card small">No stocks match your search.</div>')+(list.length>100?'<p class="small">Showing first 100 — search to narrow down.</p>':'')}
+function toggleMy(id){const e=$(id);const open=e.classList.contains('hidden');['my-portfolio-detail','my-wishlist-detail','my-virtual-detail'].forEach(x=>$(x).classList.add('hidden'));if(open)e.classList.remove('hidden')}
 function renderWish(){const w=state.watch.map(sym=>STOCKS.find(s=>s.s===sym)).filter(Boolean);
-$('watchlist').innerHTML=w.length?w.map(s=>`<div class="stock" onclick="detail('${s.s}')"><div class="score">${s[mode]}</div>
+$('my-wishlist-sum').textContent=w.length?w.length+' stock(s) you are watching':'No stocks yet — tap to see how to add';$('watchlist').innerHTML=w.length?w.map(s=>`<div class="stock" onclick="detail('${s.s}')"><div class="score">${s[mode]}</div>
 <div class="grow"><div class="name">${s.n}</div><div class="muted">${s.sec}</div></div><b>Rs ${s.p}</b></div>`).join('')
 :'<div class="card small">Wishlist empty. Open any stock in Watch and tap Add to wishlist.</div>';
 }
@@ -753,34 +760,8 @@ const matched=list.map(m=>({m,st:STOCKS.find(x=>x.s===m.sym)})).filter(x=>x.st);
 const maxAlloc=list.length&&total?Math.max(...list.map(m=>m.units*myPrice(m)/total*100)):0;
 const avgInv=matched.length?Math.round(matched.reduce((a,x)=>a+x.st.inv,0)/matched.length):0;
 let health=list.length?Math.round(clamp(avgInv*0.6+(list.length>=5?25:list.length*5)+(maxAlloc<=35?15:maxAlloc<=55?8:0),0,100)):0;
-$('doctor').innerHTML=list.length?`<div class="card"><h3 style="margin-top:0">Portfolio Doctor</h3>
-<div class="row"><span>Health score</span><b>${health}/100 ${health>=70?'· Healthy':health>=50?'· Okay, improve slowly':'· Needs attention'}</b></div>
-<div class="row"><span>Biggest holding</span><b>${maxAlloc.toFixed(0)}% ${maxAlloc>40?'— too concentrated, consider spreading':'— concentration okay'}</b></div>
-<div class="row"><span>Average company strength</span><b>${avgInv}/100</b></div>
-<p class="small">${list.length<5?'Tip: 5-10 good companies across sectors is safer than 1-2.':'Tip: review weak scores monthly, not daily. Panic is the enemy.'}</p></div>`
-:`<div class="card"><h3 style="margin-top:0">Beginner Yatra — start in order</h3>
-<div class="row"><span>1. Bank + mobile banking</span><b>Money</b></div>
-<div class="row"><span>2. Demat account (BOID)</span><b>Share locker</b></div>
-<div class="row"><span>3. MeroShare + CRN</span><b>IPO apply</b></div>
-<div class="row"><span>4. TMS broker account</span><b>Buy/sell listed</b></div>
-<p class="small">Renew Demat/MeroShare every year (Rs 150). After selling, approve EDIS in MeroShare. Never share passwords.</p></div>`;
-$('my-list').innerHTML=list.length?list.map((m,i)=>{const cur=myPrice(m),val=m.units*cur,inv=m.units*m.buy,p2=val-inv,alloc=total?val/total*100:0;
-return `<div class="card"><div class="row" style="border:0;padding-top:0"><span><b>${esc(m.name)}</b> <span class="muted">${esc(m.sym||'')}</span></span><b>${fmt(val)}</b></div>
-<div class="row"><span>Units (kitta)</span><b>${m.units}</b></div>
-<div class="row"><span>Buy price</span><span>Rs ${m.buy}</span></div>
-<div class="row"><span>Current price</span><span>Rs ${cur}</span></div>
-<div class="row"><span>Invested</span><span>${fmt(inv)}</span></div>
-<div class="row"><span>Profit / loss</span><b class="${p2>=0?'up':'down'}">${p2>=0?'+':''}${fmt(p2)} (${inv?(p2/inv*100).toFixed(1):0}%)</b></div>
-<div class="row"><span>Share of portfolio</span><span>${alloc.toFixed(1)}%</span></div>
-<div class="bar"><i style="width:${alloc}%"></i></div>
-<div class="grid"><button class="ghost" style="margin:0" onclick="editMyStock(${i})">Edit</button>
-<button class="ghost" style="margin:0" onclick="delMy(${i})">Remove</button></div></div>`}).join('')
-:'<div class="card small">No stocks listed yet. Add your first stock above — company, units and buy price — and your valuation will appear here.</div>'}
-
-
-let LIVE=false;
-const DATA_BASE='https://raw.githubusercontent.com/Shubhamnpk/yonepse/main';
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+$('my-portfolio-sum').textContent=list.length?fmt(total)+' · '+list.length+' stock(s) · '+(pl>=0?'+':'')+fmt(pl):'No stocks yet — tap to add your first';
+$('my-list').innerHTML=list.length?list.map((m,i)=>{const cur=myPrice(m),val=m.units*cur,pl2=val-m.units*m.buy;return `<div class="stock"><div class="grow"><div class="name">${esc(m.name)}${m.sym?' · '+esc(m.sym):''}</div><div class="muted">${m.units} units · bought Rs ${m.buy} · now Rs ${cur}</div><div class="muted">Value ${fmt(val)} · ${total?Math.round(val/total*100):0}% of portfolio</div></div><div style="text-align:right"><b class="${pl2>=0?'up':'down'}">${pl2>=0?'+':''}${fmt(pl2)}</b><br><button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="editMyStock(${i})">Edit</button> <button class="ghost" style="width:auto;padding:6px 10px;margin-top:6px" onclick="delMy(${i})">Remove</button></div></div>`}).join(''):'<div class="card small">No stocks in your portfolio yet. Add your first stock above.</div>'}
 function scoreReal(x){
  const mom=clamp(12.5+x.percent_change*2.2,0,25);
  const vol=clamp(Math.log10((x.volume||0)+1)*3.4,0,20);
