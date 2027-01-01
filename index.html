@@ -216,7 +216,6 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <div id="view-my" class="hidden"><h2><svg class="ic"><use href="#i-wallet"/></svg>My Stocks</h2>
 <p class="small">List the stocks you own — units and buy price — and see your total valuation, profit/loss and allocation. Saved in your account on this device.</p>
 <h3><svg class="ic"><use href="#i-star"/></svg>Wishlist</h3><div id="watchlist"></div>
-<h3><svg class="ic"><use href="#i-bell"/></svg>Price alerts</h3><div id="alerts"></div>
 <div id="doctor"></div><h3><svg class="ic"><use href="#i-wallet"/></svg>Portfolio</h3>
 <div class="grid" style="margin-top:12px">
 <div class="stat"><div class="muted">Total valuation</div><b id="my-total">Rs 0</b><div class="muted" id="my-count">0 stocks</div></div>
@@ -598,9 +597,7 @@ function renderWish(){const w=state.watch.map(sym=>STOCKS.find(s=>s.s===sym)).fi
 $('watchlist').innerHTML=w.length?w.map(s=>`<div class="stock" onclick="detail('${s.s}')"><div class="score">${s[mode]}</div>
 <div class="grow"><div class="name">${s.n}</div><div class="muted">${s.sec}</div></div><b>Rs ${s.p}</b></div>`).join('')
 :'<div class="card small">Wishlist empty. Open any stock in Watch and tap Add to wishlist.</div>';
-$('alerts').innerHTML=state.alerts.length?state.alerts.map((a,i)=>`<div class="row"><span>${a.done?'✅':''} ${a.sym} at Rs ${a.price}</span>
-<button class="ghost" style="width:auto;padding:6px 12px;margin:0" onclick="delAlert(${i})">Delete</button></div>`).join('')
-:'<p class="small">No alerts yet. Set one from a stock page.</p>'}
+}
 function delAlert(i){state.alerts.splice(i,1);saveState();renderWish()}
 function calcRisk(){const cap=+$('rcap').value,r=+$('rrisk').value,e=+$('rentry').value,st=+$('rstop').value;
 if(!cap||!r||!e||!st||e<=st)return $('rout').textContent='Enter capital, risk %, entry and a stop-loss below entry.';
