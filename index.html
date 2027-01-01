@@ -217,7 +217,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <p class="small">Tap any card to see it in detail.</p>
 <div class="card" style="cursor:pointer" onclick="go('myportfolio')"><div class="row"><span><b>My Portfolio</b><div class="muted" id="my-portfolio-sum">Your real stocks, units and valuation</div></span><span style="font-size:22px">›</span></div></div>
 <div class="card" style="cursor:pointer" onclick="go('mywishlist')"><div class="row"><span><b>My Wishlist</b><div class="muted" id="my-wishlist-sum">Stocks you are watching</div></span><span style="font-size:22px">›</span></div></div>
-<div class="card" style="cursor:pointer" onclick="go('myvirtual')"><div class="row"><span><b>Virtual Trading</b><div class="muted" id="my-virtual-sum">Practice with fake Rs 1,00,000</div></span><span style="font-size:22px">›</span></div></div>
+<div class="card" style="cursor:pointer" onclick="go('paper')"><div class="row"><span><b>Virtual Trading</b><div class="muted" id="my-virtual-sum">Practice with fake Rs 1,00,000</div></span><span style="font-size:22px">›</span></div></div>
 </div>
 
 <div id="view-myportfolio" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back to My Stocks</button><h2>My Portfolio</h2>
@@ -238,10 +238,6 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 
 <div id="view-mywishlist" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back to My Stocks</button><h2>My Wishlist</h2>
 <div id="watchlist"></div></div>
-
-<div id="view-myvirtual" class="hidden"><button class="ghost" style="width:auto;padding:8px 14px" onclick="goBack()">← Back to My Stocks</button><h2>Virtual Trading</h2>
-<div class="card"><div class="row"><span>Virtual portfolio total</span><b id="my-virtual-total">Rs 1,00,000</b></div><div class="row"><span>Profit / loss</span><b id="my-virtual-pl">Rs 0</b></div><div class="row"><span>Shares you own (practice)</span><b id="my-virtual-count">0</b></div>
-<button class="gold" onclick="go('paper')">Open Virtual Trading</button></div></div>
 
 <div id="view-watch" class="hidden"><h2><svg class="ic"><use href="#i-chart"/></svg>Watch — all stocks</h2>
 <p class="small">Tap any stock for full history, news, dividend, floorsheet and analysis.</p>
@@ -450,9 +446,9 @@ async function shareApp(){const d={title:'NEPORA — Free Nepal Stock Ideas',tex
 function logout(){localStorage.removeItem('nepora_session');location.reload()}
 let curView='home';const navStack=[];
 function goBack(){go(navStack.pop()||'home',true)}
-function go(v,skipStack){if(!skipStack&&curView&&curView!==v)navStack.push(curView);curView=v;['home','ideas','watch','my','myportfolio','mywishlist','myvirtual','paper','learn','me','detail'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='my'&&['myportfolio','mywishlist','myvirtual'].includes(v))));
-if(v==='home')renderHome();if(v==='ideas')render();if(v==='my'||v==='myportfolio'){renderMy();renderWish();renderPaper()}if(v==='mywishlist')renderWish();if(v==='myvirtual')renderPaper();if(v==='watch')renderWatch();if(v==='paper')renderPaper();if(v==='me')renderMe();window.scrollTo(0,0)}
+function go(v,skipStack){if(!skipStack&&curView&&curView!==v)navStack.push(curView);curView=v;['home','ideas','watch','my','myportfolio','mywishlist','paper','learn','me','detail'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='my'&&['myportfolio','mywishlist'].includes(v))));
+if(v==='home')renderHome();if(v==='ideas')render();if(v==='my'||v==='myportfolio'){renderMy();renderWish();renderPaper()}if(v==='mywishlist')renderWish();if(v==='watch')renderWatch();if(v==='paper')renderPaper();if(v==='me')renderMe();window.scrollTo(0,0)}
 function setMode(m){mode=m;['inv','trd'].forEach(x=>$('tab-'+x).classList.toggle('on',x===m));render()}
 function riskLabel(sc){return sc>=82?'Lower risk':sc>=72?'Medium risk':'Higher risk'}
 function render(){const q=$('q').value.toLowerCase(),sec=$('sector').value;
@@ -569,7 +565,7 @@ function renderPaper(){if(!state)return;const{hv,total}=portfolio();
 $('cash').textContent=fmt(state.cash);$('hval').textContent=fmt(hv);$('total').textContent=fmt(total);
 $('pvalue').textContent=fmt(total);const pl=total-100000,plp=pl/1000;
 $('ppl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)} practice P/L</span>`;
-const hs=Object.entries(state.holdings);if($('my-virtual-total')){$('my-virtual-total').textContent=fmt(total);$('my-virtual-pl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${fmt(pl)}</span>`;$('my-virtual-count').textContent=hs.length;$('my-virtual-sum').textContent=fmt(total)+' · '+(pl>=0?'+':'')+fmt(pl)+' practice P/L'}
+const hs=Object.entries(state.holdings);if($('my-virtual-sum'))$('my-virtual-sum').textContent=fmt(total)+' · '+(pl>=0?'+':'')+fmt(pl)+' practice P/L'
 const invested=hs.reduce((a,[sym,h])=>a+h.qty*h.avg,0);
 const wins=state.history.filter(h=>h.side==='sell'&&h.pl>0).length,losses=state.history.filter(h=>h.side==='sell'&&h.pl<0).length;
 $('paperstats').innerHTML=
