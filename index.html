@@ -395,7 +395,11 @@ if(error)return toast('Wrong/expired code — try again or resend');
 await sb.auth.updateUser({password:pendingUser.pass,data:{name:pendingUser.name}});
 start({name:pendingUser.name,email:pendingUser.email});toast('Email verified. Welcome to NEPORA')}catch(err){toast('Verification failed — try again')}}
 async function login(){const e=$('aemail').value.trim().toLowerCase(),p=$('apass').value,u=users();
-if(!u[e]||(u[e].pass!==await hashPw(p)&&u[e].pass!==p))return toast('Wrong email or password');start({name:u[e].name,email:e})}
+if(u[e]&&(u[e].pass===await hashPw(p)||u[e].pass===p))return start({name:u[e].name,email:e});
+if(SUPABASE_CONFIG){try{const sb=await supa();const{data,error}=await sb.auth.signInWithPassword({email:e,password:p});
+if(error)return toast('Wrong email or password');
+const usr=data.user;return start({name:(usr.user_metadata&&usr.user_metadata.name)||'NEPORA User',email:usr.email})}catch(err){return toast('Sign-in failed — check internet and try again')}}
+toast('Wrong email or password')}
 const FIREBASE_CONFIG=null;/* Mausam: paste free Firebase config here */
 async function socialLogin(provider){
  if(SUPABASE_CONFIG){try{const sb=await supa();const{error}=await sb.auth.signInWithOAuth({provider,options:{redirectTo:location.href}});if(error)toast(error.message)}catch(e){toast('Sign-in cancelled or blocked. Try email/demo.')}return}
@@ -955,6 +959,11 @@ new MutationObserver(()=>{if(LANG!=='ne')return;clearTimeout(langTimer);langTime
 applyLang();
 
 const sess=localStorage.getItem('nepora_session');if(sess)start(JSON.parse(sess));
+/* After Google/Facebook redirect back, restore the Supabase session and enter the app */
+if(SUPABASE_CONFIG&&!sess){(async()=>{try{const sb=await supa();
+const{data}=await sb.auth.getSession();const usr=data&&data.session&&data.session.user;
+if(usr){start({name:(usr.user_metadata&&(usr.user_metadata.full_name||usr.user_metadata.name))||'NEPORA User',email:usr.email||'user@nepora.app'});
+toast('Welcome to NEPORA');history.replaceState(null,'',location.pathname)}}catch(e){}})()}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!localStorage.getItem('nepora_ioshint'))document.getElementById('ioshint').classList.remove('hidden');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
