@@ -355,6 +355,7 @@ const DVD_F=['Cash dividend yield','Total dividend (cash+bonus)','Dividend consi
 const TRD_F=['Trend (20/50-day)','Volume breakout','Momentum RSI/MACD','Candlestick confirmation','Support/resistance room','Liquidity'];
 let mode='inv',user=null,state=null,index=2712.4;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmt=n=>'Rs '+Math.round(n).toLocaleString('en-IN');
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function users(){return JSON.parse(localStorage.getItem('nepora_users')||'{}')}
@@ -811,7 +812,7 @@ async function loadLive(attempt){
    render();renderHome();renderWatch();renderWish();renderMy();renderPaper()}
   loadFundamentals();loadNews();loadDividends();
  }catch(e){if(attempt<3){$('datalabel').textContent='Connecting to real NEPSE data… retry '+attempt;setTimeout(()=>loadLive(attempt+1),2500)}
-  else{$('datalabel').textContent='REAL DATA COULD NOT LOAD — check internet, tap Refresh real data';if(user){render();renderWatch()}}}}
+  else{$('datalabel').textContent='REAL DATA COULD NOT LOAD ('+(e&&e.message||e)+') — tap Refresh real data';if(user){render();renderWatch()}}}}
 async function loadFundamentals(){
  try{const res=await fetch(DATA_BASE+'/data/company/financials.json');const fin=await res.json();
   const map={};fin.forEach(c=>{const r=(c.reports||[])[0];if(r)map[c.symbol]=r});
