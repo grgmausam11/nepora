@@ -349,16 +349,7 @@ onkeydown="if(event.key==='Enter')sendChat()"><button class="gold" onclick="send
 <script>
 const $=id=>document.getElementById(id);
 const DATA_BASE='https://raw.githubusercontent.com/Shubhamnpk/yonepse/main';let LIVE=false;
-let STOCKS=[
-{s:'HIMB',n:'Himal Bank (sample)',sec:'Banking',p:512,chg:1.8,inv:88,trd:74,eps:38.2,pe:13.4,roe:17.1,div:14,candle:'Bullish engulfing',why:'Profit growing 3 years, fair price vs sector, regular dividend, strong ROE.',risk:'Banking sector falls together if interest rates rise.',f:[23,13,17,14,13,8],tf:[19,15,15,12,7,6]},
-{s:'SOLH',n:'Solar Hydro (sample)',sec:'Hydropower',p:386,chg:3.4,inv:75,trd:91,eps:21.5,pe:17.9,roe:13.8,div:10,candle:'Breakout + volume',why:'Price above 20/50-day trend, volume 2.4x average, room till resistance.',risk:'Hydro stocks swing hard in dry season; momentum can reverse fast.',f:[19,11,14,11,12,8],tf:[24,19,18,14,8,8]},
-{s:'EVRT',n:'Everest Insurance (sample)',sec:'Insurance',p:724,chg:0.6,inv:84,trd:63,eps:44.0,pe:16.5,roe:15.6,div:18,candle:'Doji at support',why:'Steady premium growth, high dividend history, low debt.',risk:'Big claim year can cut profit suddenly.',f:[21,12,15,15,14,7],tf:[15,11,12,10,7,8]},
-{s:'KTMF',n:'Kathmandu Foods (sample)',sec:'Manufacturing',p:298,chg:-1.2,inv:68,trd:58,eps:16.8,pe:17.7,roe:12.4,div:8,candle:'Hammer',why:'Daily-use products, sales stable in slow economy.',risk:'Raw material price rise squeezes margin.',f:[17,10,13,10,11,7],tf:[13,10,11,11,6,7]},
-{s:'TELN',n:'TeleNepal (sample)',sec:'Telecom',p:845,chg:0.9,inv:85,trd:66,eps:52.3,pe:16.2,roe:19.2,div:20,candle:'Higher highs',why:'Market leader, cash-rich, generous dividend.',risk:'Slow growth; price already reflects quality.',f:[20,14,14,15,14,8],tf:[17,12,13,11,6,7]},
-{s:'MICR',n:'Sajilo Microfinance (sample)',sec:'Microfinance',p:1240,chg:4.7,inv:64,trd:86,eps:48.6,pe:25.5,roe:21.0,div:12,candle:'Three white soldiers',why:'Strong momentum and volume; earnings growing fast.',risk:'Expensive valuation — small bad news, big fall. High risk.',f:[18,14,8,9,8,7],tf:[23,18,17,14,6,8]},
-{s:'HOTL',n:'Himalayan Hotels (sample)',sec:'Hotels',p:456,chg:2.1,inv:65,trd:78,eps:19.4,pe:23.5,roe:11.9,div:6,candle:'Morning star',why:'Tourism recovery lifting occupancy and room rates.',risk:'Seasonal business; political/shock events hit fast.',f:[18,10,11,8,11,7],tf:[20,16,15,13,7,7]},
-{s:'DEV B'.replace(' ',''),n:'Pragati Development Bank (sample)',sec:'Development Bank',p:402,chg:-0.4,inv:75,trd:58,eps:29.7,pe:13.5,roe:14.7,div:12,candle:'Inside bar',why:'Cheap vs profit, decent ROE, improving loan quality.',risk:'Smaller bank — less liquidity, wider swings.',f:[19,11,16,12,11,6],tf:[14,10,12,9,7,6]},
-];
+let STOCKS=[];
 const INV_F=['Profit & EPS growth','ROE quality','Valuation vs sector','Dividend consistency','Debt safety','Liquidity'];
 const DVD_F=['Cash dividend yield','Total dividend (cash+bonus)','Dividend consistency','EPS cover','Company strength'];
 const TRD_F=['Trend (20/50-day)','Volume breakout','Momentum RSI/MACD','Candlestick confirmation','Support/resistance room','Liquidity'];
@@ -619,13 +610,8 @@ state.alerts.forEach(a=>{const s=STOCKS.find(x=>x.s===a.sym);if(!a.done&&s&&((a.
 if(!$('view-ideas').classList.contains('hidden'))render();if(!$('view-home').classList.contains('hidden'))renderHome();if(!$('view-watch').classList.contains('hidden'))renderWatch();if(!$('view-my').classList.contains('hidden'))renderMy();renderPaper()},4000);
 
 
-let NEWS=[
-{t:'NEPSE closes higher as banking and hydro lead gains',src:'Market update · sample',time:'Today, 3:00 PM',sym:'HIMB'},
-{t:'Hydropower stocks see heavy volume amid monsoon generation hopes',src:'Sector news · sample',time:'Today, 1:24 PM',sym:'SOLH'},
-{t:'Insurance companies announce dividend proposals for AGM season',src:'Company news · sample',time:'Today, 11:05 AM',sym:'EVRT'},
-{t:'Microfinance rally continues — analysts warn on valuation',src:'Analysis · sample',time:'Yesterday, 4:40 PM',sym:'MICR'},
-{t:'Tourism arrivals rise, hotel stocks in focus',src:'Sector news · sample',time:'Yesterday, 2:15 PM',sym:'HOTL'}];
-function renderHome(){const adv=STOCKS.filter(x=>x.chg>0).length,dec=STOCKS.filter(x=>x.chg<0).length;
+let NEWS=[];
+function renderHome(){if(!LIVE||!STOCKS.length){$('dailybrief').innerHTML='<div class="card small">Loading real NEPSE data…</div>';$('movers').innerHTML='';$('news').innerHTML=NEWS.length?NEWS.map(n=>`<div class="card"><div class="name">${n.t}</div><div class="muted">${n.src}</div></div>`).join(''):'<div class="card small">Loading real NEPSE notices…</div>';return}const adv=STOCKS.filter(x=>x.chg>0).length,dec=STOCKS.filter(x=>x.chg<0).length;
 const mood=adv>dec*1.3?'Positive — more stocks rising than falling':dec>adv*1.3?'Cautious — more stocks falling than rising':'Mixed — market is undecided';
 const topInv=[...STOCKS].sort((a,b)=>b.inv-a.inv)[0],topTrd=[...STOCKS].sort((a,b)=>b.trd-a.trd)[0];
 const mine=(state&&state.myStocks||[]).map(m=>STOCKS.find(x=>x.s===m.sym)).filter(Boolean);
