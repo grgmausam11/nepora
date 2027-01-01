@@ -196,7 +196,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <button class="ghost" onclick="refreshData()">Refresh real data</button><p class="small" id="refreshnote"></p>
 <div id="dailybrief"></div><div id="movers"></div><div id="ipocorner"></div>
 <h2><svg class="ic"><use href="#i-spark"/></svg>Stock news</h2>
-<p class="small">Sample news for design review — real news feed connects with live data.</p>
+<p class="small">Latest NEPSE notices from the real feed.</p>
 <div id="news"></div>
 <button class="ghost" onclick="go('learn')"><svg class="ic"><use href="#i-book"/></svg>Learn: investing basics & calculators</button>
 </div>
@@ -510,7 +510,7 @@ function drawChart(s){const c=$('chart'),x=c.getContext('2d');let seed=s.s.charC
 let pts=[],v=s.p*0.88;for(let i=0;i<30;i++){v*=1+(rnd()-0.44)*0.03;pts.push(v)}pts[29]=s.p;
 const mn=Math.min(...pts),mx=Math.max(...pts);x.strokeStyle='#d4af37';x.lineWidth=3;x.beginPath();
 pts.forEach((p,i)=>{const px=10+i*(420/29),py=140-(p-mn)/(mx-mn||1)*120;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
-x.fillStyle='#a8bfae';x.font='12px system-ui';x.fillText(LIVE?'Price shape (illustrative — real history coming)':'30-day price (sample)',12,16)}
+x.fillStyle='#a8bfae';x.font='12px system-ui';x.fillText('Price shape (illustrative — real history below)',12,16)}
 let detailFromIdeas=false,detailOrigin='ideas';
 function calcDividend(sym){const st=STOCKS.find(x=>x.s===sym),amt=parseFloat($('divamt').value);
 if(!amt||amt<1)return $('divout').textContent='Enter investment amount.';
@@ -632,22 +632,30 @@ $('news').innerHTML=NEWS.map(n=>`<div class="card" ${n.sym?`onclick="detail('${n
 <div class="name" style="line-height:1.5">${n.t}</div>
 <div class="muted" style="margin-top:6px">${n.src} · ${n.time} </div></div>`).join('')}
 function seeded(sym){let seed=sym.charCodeAt(0)*13+sym.length*7;return()=>{seed=(seed*9301+49297)%233280;return seed/233280}}
-function detailExtras(s){const rnd=seeded(s.s);let rows='',price=s.p;
-for(let i=0;i<7;i++){const close=Math.round(price),open=Math.round(close*(1+(rnd()-0.5)*0.02)),
-high=Math.max(open,close)+Math.round(rnd()*8),low=Math.min(open,close)-Math.round(rnd()*8),
-vol=Math.round(20000+rnd()*180000);
-rows+=`<div class="row"><span>${i===0?'Today':i+' day'+(i>1?'s':'')+' ago'}</span><span>O ${open} · H ${high} · L ${low} · <b>C ${close}</b> · Vol ${vol.toLocaleString('en-IN')}</span></div>`;
-price=close*(1+(rnd()-0.52)*0.02)}
-const divs=s.divHist?s.divHist.slice(0,6).map(h=>`<div class="row"><span>FY ${h.fy}</span><b>${h.total}% total · ${h.cash}% cash + ${h.bonus}% bonus</b></div>`).join(''):[0,1,2].map(i=>`<div class="row"><span>FY 208${2-i}/${3-i}</span><b>${Math.max(0,s.div-i*2)}% dividend (sample)</b></div>`).join('');
-let floor='';const brokers=[58,34,45,49,17,62,28,71];
-for(let i=0;i<6;i++){const q=[100,200,500,1000,300,150][Math.floor(rnd()*6)];
-floor+=`<div class="row"><span>Buyer ${brokers[Math.floor(rnd()*8)]} ← Seller ${brokers[Math.floor(rnd()*8)]}</span><span>${q} kitta @ Rs ${s.p+Math.round((rnd()-0.5)*6)}</span></div>`}
-const news=NEWS.filter(n=>n.sym===s.s);
-return `<h3>Price history (sample)</h3>${rows}
-<h3>Dividend history${s.divHist?' (real)':''}</h3>${divs}
-<h3>Floorsheet — latest trades (sample)</h3>${floor}
-<h3>Company news</h3>${news.length?news.map(n=>`<div class="card"><div class="name" style="line-height:1.5">${n.t}</div><div class="muted">${n.src} · ${n.time}</div></div>`).join(''):'<p class="small">No recent company news in sample feed.</p>'}`}
-
+function detailExtras(s){
+const divs=s.divHist?s.divHist.slice(0,6).map(h=>`<div class="row"><span>FY ${h.fy}</span><b>${h.total}% total · ${h.cash}% cash + ${h.bonus}% bonus</b></div>`).join(''):'<p class="small">No dividend record found in real feed for this company.</p>';
+setTimeout(()=>loadExtras(s),50);
+return `<h3>Price history (real)</h3><div id="hist-${s.s}"><p class="small">Loading real price history…</p></div>
+<h3>Dividend history (real)</h3>${divs}
+<h3>Floorsheet — latest trades (real)</h3><div id="floor-${s.s}"><p class="small">Loading real floorsheet…</p></div>
+<h3>Company news</h3><p class="small">See latest NEPSE notices on Home. Company-specific news feed is not in the free data yet.</p>`}
+async function loadExtras(s){
+ const months=[];const now=new Date();
+ for(let k=0;k<2;k++){const d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+ try{let rows=[];
+  for(const m of months){try{const d=await fetchJson(DATA_BASE+'/data/ltp/monthly/'+m+'.json');
+   (d.series[s.s]||[]).forEach(r=>rows.push({date:d.dates[r[0]],ltp:r[1],vol:r[2]}))}catch(e){}}
+  rows.sort((a,b)=>b.date.localeCompare(a.date));
+  const el=$('hist-'+s.s);if(el)el.innerHTML=rows.length?rows.slice(0,10).map(r=>`<div class="row"><span>${r.date}</span><span>Close <b>Rs ${r.ltp}</b> · Vol ${Number(r.vol||0).toLocaleString('en-IN')}</span></div>`).join(''):'<p class="small">No price history in real feed for this stock yet.</p>';
+ }catch(e){}
+ try{let done=false;
+  for(let k=0;k<5&&!done;k++){const d=new Date(Date.now()-k*864e5);const ds=d.toISOString().slice(0,10);
+   try{const f=await fetchJson(DATA_BASE+'/data/floor_sheet/daily/'+ds+'.json');
+    const tx=(f.transactions||[]).filter(t=>t[1]===s.id).slice(-8).reverse();
+    const el=$('floor-'+s.s);if(el)el.innerHTML=(tx.length?tx.map(t=>`<div class="row"><span>Buyer ${t[2]} ← Seller ${t[3]}</span><span>${t[4]} kitta @ Rs ${t[5]} · ${t[7]}</span></div>`).join(''):'<p class="small">No trades for this stock on '+ds+'.</p>')+'<p class="small">Floorsheet date: '+ds+'</p>';
+    done=true}catch(e){}}
+  if(!done){const el=$('floor-'+s.s);if(el)el.innerHTML='<p class="small">Floorsheet could not load right now.</p>'}
+ }catch(e){}}
 
 function toggleChat(open){$('chatpanel').style.display=open?'block':'none';
 if(open)setTimeout(()=>$('chatin').focus(),80)}
@@ -785,9 +793,9 @@ async function loadLive(attempt){
   const raw=await fetchJson(DATA_BASE+'/data/nepse_data.json');
   const secs=await fetchJson(DATA_BASE+'/data/other/securities.json').catch(()=>[]);
   const idx=await fetchJson(DATA_BASE+'/data/market/indices.json').catch(()=>[]);
-  const sector={};secs.forEach(x=>sector[x.symbol]=x.sectorName||'NEPSE');
+  const sector={};secs.forEach(x=>sector[x.symbol]=x.sectorName||'NEPSE');const secId={};secs.forEach(x=>secId[x.symbol]=x.id);
   STOCKS=raw.filter(x=>x.ltp>0).map(x=>{const sc=scoreReal(x);return{
-   s:x.symbol,n:x.name,sec:sector[x.symbol]||'NEPSE',p:x.ltp,chg:x.percent_change||0,
+   s:x.symbol,id:secId[x.symbol],n:x.name,sec:sector[x.symbol]||'NEPSE',p:x.ltp,chg:x.percent_change||0,
    inv:sc.inv,trd:sc.trd,eps:0,pe:0,roe:0,div:0,f:sc.f,tf:sc.tf,
    candle:sc.pos>0.75?'Closing near day high — buyers in control':sc.pos<0.25?'Closing near day low — sellers in control':'Closing mid-range — indecision',
    why:`Real market data: ${x.percent_change>=0?'+':''}${(x.percent_change||0).toFixed(2)}% today, volume ${(x.volume||0).toLocaleString('en-IN')} shares, turnover Rs ${Math.round(x.turnover||0).toLocaleString('en-IN')}, ${x.trades||0} trades. Score is provisional until fundamentals load.`,
@@ -862,7 +870,7 @@ const NE={
 'Create free account':'नि:शुल्क खाता बनाउनुहोस्','Sign in':'साइन इन','Try demo instantly':'डेमो तुरुन्त हेर्नुहोस्','Continue with Google':'Google बाट जारी राख्नुहोस्','Continue with Facebook':'Facebook बाट जारी राख्नुहोस्',
 'Namaste,':'नमस्ते,','NEPSE Index':'नेप्से सूचकांक','Paper portfolio':'अभ्यास पोर्टफोलियो','Practice money':'अभ्यास रकम',
 'Market updates':'बजार अपडेट','Virtual Trading — Practice Arena':'भर्चुअल ट्रेडिङ — अभ्यास मैदान','How it works':'कसरी काम गर्छ','Your practice account':'तपाईंको अभ्यास खाता','Trade now — Top 5 Trading today':'अहिले ट्रेड गर्नुहोस् — आजका शीर्ष ५','Your holdings':'तपाईंका सेयर','Trade history & lessons':'ट्रेड इतिहास र पाठ','IPO Corner':'IPO कर्नर','Coming / open':'आउँदै / खुला','Recently closed':'भर्खर बन्द','Apply dates':'आवेदन मिति','Units':'कित्ता','Official announcement':'आधिकारिक सूचना','Refresh real data':'वास्तविक डेटा ताजा गर्नुहोस्','Stock news':'सेयर समाचार',
-'Sample news for design review — real news feed connects with live data.':'समाचार फिड वास्तविक डेटासँग जोडिएको छ।',
+'Latest NEPSE notices from the real feed.':'समाचार फिड वास्तविक डेटासँग जोडिएको छ।',
 'Learn: investing basics & calculators':'सिक्नुहोस्: लगानी आधारभूत र क्याल्कुलेटर',
 'Best for Investment':'लगानीका लागि उत्कृष्ट','Best for Trading':'ट्रेडिङका लागि उत्कृष्ट',
 'Search company or sector…':'कम्पनी वा क्षेत्र खोज्नुहोस्…','All sectors':'सबै क्षेत्र',
