@@ -348,6 +348,7 @@ onkeydown="if(event.key==='Enter')sendChat()"><button class="gold" onclick="send
 
 <script>
 const $=id=>document.getElementById(id);
+const DATA_BASE='https://raw.githubusercontent.com/Shubhamnpk/yonepse/main';let LIVE=false;
 let STOCKS=[
 {s:'HIMB',n:'Himal Bank (sample)',sec:'Banking',p:512,chg:1.8,inv:88,trd:74,eps:38.2,pe:13.4,roe:17.1,div:14,candle:'Bullish engulfing',why:'Profit growing 3 years, fair price vs sector, regular dividend, strong ROE.',risk:'Banking sector falls together if interest rates rise.',f:[23,13,17,14,13,8],tf:[19,15,15,12,7,6]},
 {s:'SOLH',n:'Solar Hydro (sample)',sec:'Hydropower',p:386,chg:3.4,inv:75,trd:91,eps:21.5,pe:17.9,roe:13.8,div:10,candle:'Breakout + volume',why:'Price above 20/50-day trend, volume 2.4x average, room till resistance.',risk:'Hydro stocks swing hard in dry season; momentum can reverse fast.',f:[19,11,14,11,12,8],tf:[24,19,18,14,8,8]},
@@ -744,7 +745,7 @@ function editMyStock(i){const m=state.myStocks[i];editMy=i;$('my-name').value=m.
 $('my-units').value=m.units;$('my-buy').value=m.buy;$('my-cur').value=myPrice(m);
 window.scrollTo(0,0);toast('Edit above, then tap Add to My Stocks')}
 function delMy(i){state.myStocks.splice(i,1);saveState();renderMy();toast('Removed from My Stocks')}
-function renderMy(){if(!state)return;const dl=$('company-list');if(dl)dl.innerHTML=STOCKS.map(x=>`<option value="${esc(x.n)} (${x.s})">`).join('');const list=state.myStocks||[];
+function renderMy(){if(!state)return;const dl=$('company-list');if(dl)dl.innerHTML=(LIVE?STOCKS:[]).map(x=>`<option value="${esc(x.n)} (${x.s})">`).join('');const list=state.myStocks||[];
 let total=0,invested=0;list.forEach(m=>{total+=m.units*myPrice(m);invested+=m.units*m.buy});
 const pl=total-invested;
 const expDiv=list.reduce((a,m)=>{const st=STOCKS.find(x=>x.s===m.sym);return a+(st&&st.cashDiv?m.units*st.cashDiv:0)},0);
