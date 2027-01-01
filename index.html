@@ -439,7 +439,7 @@ function riskLabel(sc){return sc>=82?'Lower risk':sc>=72?'Medium risk':'Higher r
 function render(){if(!LIVE){$('top30note').textContent='';$('list').innerHTML='<div class="card small">Loading real NEPSE stocks…<br><button class="gold" onclick="loadLive()">Retry loading real data</button></div>';return}const q=$('q').value.toLowerCase(),sec=$('sector').value;
 let list=STOCKS.filter(s=>(mode!=='dvd'||!/mutual/i.test(s.sec))&&(!sec||s.sec===sec)&&(s.n.toLowerCase().includes(q)||s.sec.toLowerCase().includes(q)||s.s.toLowerCase().includes(q)));
 list.forEach(x=>{if(x.dvd===undefined){x.dvd=Math.round((x.div||0)*2.2);x.dvf=[Math.round((x.div||0)*1.2),x.div||0,12,10,Math.round(x.inv*0.15)]}});
-list.sort((a,b)=>b[mode]-a[mode]||b.chg-a.chg);
+list.sort((a,b)=>{if(q){const rank=x=>x.s.toLowerCase()===q?0:x.s.toLowerCase().startsWith(q)||x.n.toLowerCase().startsWith(q)?1:2;const d=rank(a)-rank(b);if(d)return d}return b[mode]-a[mode]||b.chg-a.chg});
 const totalFound=list.length;list=list.slice(0,30);
 $('top30note').textContent='Top '+list.length+' '+(mode==='inv'?'Investment':mode==='trd'?'Trading':'Dividend')+' stocks · highest probability first (#1 = strongest)'+(totalFound>30?' · ranked from '+totalFound+' stocks':'');
 $('list').innerHTML=list.length?list.map((s,i)=>`<div class="stock" onclick="detail('${s.s}',true)">
@@ -583,7 +583,7 @@ $('vportfolio').innerHTML=hs.length?`<div class="card"><div class="row"><span>Mo
 $('history').innerHTML=state.history.length?state.history.slice(0,15).map(h=>`<div class="row"><span><b class="${h.side==='buy'?'up':'down'}">${h.side.toUpperCase()}</b> ${h.q} ${h.sym} @ Rs ${h.price}${h.pl!==undefined?' · P/L '+(h.pl>=0?'+':'')+fmt(h.pl):''}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No trades yet. Your first buy will show here.</p>'}
 function resetPaper(){if(!confirm('Reset practice account? Holdings and history will be cleared.'))return;state.cash=100000;state.holdings={};state.history=[];saveState();renderPaper();toast('Practice account reset to Rs 1,00,000')}
 function renderWatch(){if(!LIVE){$('allstocks').innerHTML='<div class="card small">Loading real NEPSE stocks…<br><button class="gold" onclick="loadLive()">Retry loading real data</button></div>';return}const q=($('wq')?$('wq').value:'').toLowerCase();
-const list=STOCKS.filter(x=>x.n.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q));
+const list=STOCKS.filter(x=>x.n.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q)).sort((a,b)=>{if(!q)return 0;const rank=x=>x.s.toLowerCase()===q?0:x.s.toLowerCase().startsWith(q)||x.n.toLowerCase().startsWith(q)?1:2;return rank(a)-rank(b)||a.s.localeCompare(b.s)});
 $('allstocks').innerHTML=(list.length?list.slice(0,100).map(x=>`<div class="stock" onclick="detail('${x.s}')">
 <div class="score">${x.inv}</div><div class="grow"><div class="name">${x.n}</div>
 <div class="muted">${x.s} · ${x.sec} · Investment ${x.inv} · Trading ${x.trd}</div>
