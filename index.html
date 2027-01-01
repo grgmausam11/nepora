@@ -440,7 +440,7 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dat
 if(v==='home')renderHome();if(v==='ideas')render();if(v==='my'||v==='myportfolio'){renderMy();renderWish();renderPaper()}if(v==='mywishlist')renderWish();if(v==='watch')renderWatch();if(v==='paper')renderPaper();if(v==='me')renderMe();window.scrollTo(0,0)}
 function setMode(m){mode=m;['inv','trd'].forEach(x=>$('tab-'+x).classList.toggle('on',x===m));render()}
 function riskLabel(sc){return sc>=82?'Lower risk':sc>=72?'Medium risk':'Higher risk'}
-function render(){const q=$('q').value.toLowerCase(),sec=$('sector').value;
+function render(){if(!LIVE){$('top30note').textContent='';$('list').innerHTML='<div class="card small">Loading real NEPSE stocks…<br><button class="gold" onclick="loadLive()">Retry loading real data</button></div>';return}const q=$('q').value.toLowerCase(),sec=$('sector').value;
 let list=STOCKS.filter(s=>(mode!=='dvd'||!/mutual/i.test(s.sec))&&(!sec||s.sec===sec)&&(s.n.toLowerCase().includes(q)||s.sec.toLowerCase().includes(q)||s.s.toLowerCase().includes(q)));
 list.forEach(x=>{if(x.dvd===undefined){x.dvd=Math.round((x.div||0)*2.2);x.dvf=[Math.round((x.div||0)*1.2),x.div||0,12,10,Math.round(x.inv*0.15)]}});
 list.sort((a,b)=>b[mode]-a[mode]||b.chg-a.chg);
@@ -583,7 +583,7 @@ const bar=(label,pct,val)=>`<div style="margin:8px 0"><div class="row"><span>${l
 $('vportfolio').innerHTML=hs.length?`<div class="card"><div class="row"><span>Money you put in shares</span><b>${fmt(invested)}</b></div><div class="row"><span>Value of shares now</span><b>${fmt(hv)}</b></div><div class="row"><span>Profit / loss on shares</span><b class="${upl>=0?'up':'down'}">${upl>=0?'+':''}${fmt(upl)}${invested?' ('+(upl>=0?'+':'')+(upl/invested*100).toFixed(1)+'%)':''}</b></div><div class="row"><span>Cash left</span><b>${fmt(state.cash)} (${cashPct}%)</b></div><p class="small" style="margin:10px 0 2px"><b>Where your practice money is</b></p>${hs.map(([sym,h])=>{const x=STOCKS.find(y=>y.s===sym);const v=x?h.qty*x.p:0;return bar(sym+' · '+(x?x.n:sym),total?Math.round(v/total*100):0,v)}).join('')}${bar('Cash',cashPct,state.cash)}</div>`:'<div class="card small">Your virtual portfolio is empty. Buy a practice share from Ideas and it will show here with profit / loss and where your money is.</div>';
 $('history').innerHTML=state.history.length?state.history.slice(0,15).map(h=>`<div class="row"><span><b class="${h.side==='buy'?'up':'down'}">${h.side.toUpperCase()}</b> ${h.q} ${h.sym} @ Rs ${h.price}${h.pl!==undefined?' · P/L '+(h.pl>=0?'+':'')+fmt(h.pl):''}</span><span class="muted">${h.t}</span></div>`).join(''):'<p class="small">No trades yet. Your first buy will show here.</p>'}
 function resetPaper(){if(!confirm('Reset practice account? Holdings and history will be cleared.'))return;state.cash=100000;state.holdings={};state.history=[];saveState();renderPaper();toast('Practice account reset to Rs 1,00,000')}
-function renderWatch(){const q=($('wq')?$('wq').value:'').toLowerCase();
+function renderWatch(){if(!LIVE){$('allstocks').innerHTML='<div class="card small">Loading real NEPSE stocks…<br><button class="gold" onclick="loadLive()">Retry loading real data</button></div>';return}const q=($('wq')?$('wq').value:'').toLowerCase();
 const list=STOCKS.filter(x=>x.n.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q));
 $('allstocks').innerHTML=(list.length?list.slice(0,100).map(x=>`<div class="stock" onclick="detail('${x.s}')">
 <div class="score">${x.inv}</div><div class="grow"><div class="name">${x.n}</div>
@@ -788,12 +788,13 @@ async function loadIpo(){try{
 const [a,b]=await Promise.all([fetch(DATA_BASE+'/data/ipo/upcoming.json'),fetch(DATA_BASE+'/data/ipo/old.json')]);
 IPO_UP=await a.json();IPO_OLD=await b.json();renderIpo()}catch(e){const el=$('ipocorner');if(el)el.innerHTML='<h2>IPO Corner</h2><div class="card small">IPO feed could not load right now — check internet and tap Refresh real data.</div>'}}
 async function refreshData(){$('refreshnote').textContent='Refreshing…';await loadLive();loadIpo();setInterval(()=>{if(!document.hidden)loadLive()},15*60*1000);/* auto-refresh real data every 15 min while open */$('refreshnote').textContent='Refreshed '+new Date().toLocaleTimeString()}
-async function loadLive(){
+async function fetchJson(url){const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadLive(attempt){
+ attempt=attempt||1;
  try{
-  const [stocksRes,secRes,idxRes]=await Promise.all([
-   fetch(DATA_BASE+'/data/nepse_data.json'),fetch(DATA_BASE+'/data/other/securities.json'),
-   fetch(DATA_BASE+'/data/market/indices.json')]);
-  const raw=await stocksRes.json(),secs=await secRes.json(),idx=await idxRes.json();
+  const raw=await fetchJson(DATA_BASE+'/data/nepse_data.json');
+  const secs=await fetchJson(DATA_BASE+'/data/other/securities.json').catch(()=>[]);
+  const idx=await fetchJson(DATA_BASE+'/data/market/indices.json').catch(()=>[]);
   const sector={};secs.forEach(x=>sector[x.symbol]=x.sectorName||'NEPSE');
   STOCKS=raw.filter(x=>x.ltp>0).map(x=>{const sc=scoreReal(x);return{
    s:x.symbol,n:x.name,sec:sector[x.symbol]||'NEPSE',p:x.ltp,chg:x.percent_change||0,
@@ -811,7 +812,8 @@ async function loadLive(){
    $('sector').innerHTML='<option value="">All sectors</option>'+secsList.map(x=>`<option>${x}</option>`).join('');
    render();renderHome();renderWatch();renderWish();renderMy();renderPaper()}
   loadFundamentals();loadNews();loadDividends();
- }catch(e){$('datalabel').textContent='SAMPLE DATA — live feed unreachable, showing demo stocks'}}
+ }catch(e){if(attempt<3){$('datalabel').textContent='Connecting to real NEPSE data… retry '+attempt;setTimeout(()=>loadLive(attempt+1),2500)}
+  else{$('datalabel').textContent='REAL DATA COULD NOT LOAD — check internet, tap Refresh real data';if(user){render();renderWatch()}}}}
 async function loadFundamentals(){
  try{const res=await fetch(DATA_BASE+'/data/company/financials.json');const fin=await res.json();
   const map={};fin.forEach(c=>{const r=(c.reports||[])[0];if(r)map[c.symbol]=r});
