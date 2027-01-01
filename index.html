@@ -226,7 +226,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <div class="stat"><div class="muted">Total profit / loss</div><b id="my-pl">Rs 0</b><div class="muted" id="my-invested">Invested Rs 0</div></div>
 </div>
 <div class="card"><h3 style="margin-top:0">Add your stock</h3>
-<input id="my-name" list="company-list" autocomplete="off" placeholder="Company / Symbol — start typing (e.g. Himal or HBL)" oninput="companyPicked()"><datalist id="company-list"></datalist>
+<input id="my-name" autocomplete="off" placeholder="Company / Symbol — start typing (e.g. Himal or HBL)" oninput="companySuggest()" onfocus="companySuggest()"><div id="company-suggest"></div>
 <div class="grid"><input id="my-units" type="number" min="1" placeholder="Units (kitta)">
 <input id="my-buy" type="number" min="1" placeholder="Buy price per unit (Rs)"></div>
 <input id="my-cur" type="number" min="1" placeholder="Current price per unit (Rs) — auto if symbol matches">
@@ -734,6 +734,12 @@ function myPrice(m){const st=STOCKS.find(x=>x.s===m.sym);return st?st.p:m.cur}
 function findCompany(v){v=(v||'').trim();const m=v.match(/\(([A-Za-z0-9]+)\)\s*$/);if(m){const x=STOCKS.find(y=>y.s===m[1].toUpperCase());if(x)return x}
 return STOCKS.find(x=>x.s===v.toUpperCase())||STOCKS.find(x=>x.n.toLowerCase()===v.toLowerCase())||STOCKS.find(x=>x.n.toLowerCase().startsWith(v.toLowerCase()))}
 function companyPicked(){const st=findCompany($('my-name').value);if(st)$('my-cur').value=st.p}
+function companySuggest(){const v=$('my-name').value.trim().toLowerCase(),box=$('company-suggest');
+if(!v||!LIVE){box.innerHTML='';return}
+let list=STOCKS.filter(x=>x.s.toLowerCase().startsWith(v)||x.n.toLowerCase().startsWith(v));
+list.sort((a,b)=>(b.s.toLowerCase()===v)-(a.s.toLowerCase()===v)||a.s.localeCompare(b.s));
+box.innerHTML=list.slice(0,8).map(x=>`<div class="stock" style="cursor:pointer" onclick="pickCompany('${x.s}')"><div class="grow"><div class="name">${esc(x.n)} (${x.s})</div><div class="muted">${x.sec} · Rs ${x.p}</div></div></div>`).join('')||'<div class="card small">No company starts with that. Try symbol or first letters of name.</div>'}
+function pickCompany(sym){const st=STOCKS.find(x=>x.s===sym);if(!st)return;$('my-name').value=st.n+' ('+st.s+')';$('my-cur').value=st.p;$('company-suggest').innerHTML='';$('my-units').focus()}
 function addMy(){const raw=$('my-name').value.trim(),st0=findCompany(raw),name=st0?st0.n:raw,sym=st0?st0.s:'',
 units=parseFloat($('my-units').value),buy=parseFloat($('my-buy').value);let cur=parseFloat($('my-cur').value);
 const st=st0;if(st&&!cur)cur=st.p;
@@ -741,7 +747,7 @@ if(!name||!units||units<1||!buy||buy<1||!cur||cur<1)return toast('Enter company,
 const item={name,sym,units,buy,cur};
 if(editMy>=0){state.myStocks[editMy]=item;editMy=-1;toast('Stock updated')}
 else{state.myStocks.push(item);toast('Added to My Stocks')}
-saveState();['my-name','my-units','my-buy','my-cur'].forEach(id=>$(id).value='');renderMy()}
+saveState();['my-name','my-units','my-buy','my-cur'].forEach(id=>$(id).value='');$('company-suggest').innerHTML='';renderMy()}
 function editMyStock(i){const m=state.myStocks[i];editMy=i;$('my-name').value=m.sym?m.name+' ('+m.sym+')':m.name;
 $('my-units').value=m.units;$('my-buy').value=m.buy;$('my-cur').value=myPrice(m);
 window.scrollTo(0,0);toast('Edit above, then tap Add to My Stocks')}
