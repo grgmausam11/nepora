@@ -229,9 +229,9 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <input id="my-name" autocomplete="off" placeholder="Company / Symbol — start typing (e.g. Himal or HBL)" oninput="companySuggest()" onfocus="companySuggest()"><div id="company-suggest"></div>
 <div class="grid"><input id="my-units" type="number" min="1" placeholder="Units (kitta)">
 <input id="my-buy" type="number" min="1" placeholder="Buy price per unit (Rs)"></div>
-<input id="my-cur" type="number" min="1" placeholder="Current price per unit (Rs) — auto if symbol matches">
+<input id="my-cur" type="number" readonly placeholder="Current market price (auto — cannot edit)" style="opacity:.75">
 <button class="gold" onclick="addMy()">Add to My Stocks</button>
-<p class="small" style="margin-top:8px">Tip: start typing company name or symbol and pick from the list — current price fills automatically.</p></div>
+<p class="small" style="margin-top:8px">Tip: pick your company — current market price fills automatically and cannot be edited.</p></div>
 <div id="my-list"></div>
 </div>
 
@@ -734,7 +734,7 @@ function myPrice(m){const st=STOCKS.find(x=>x.s===m.sym);return st?st.p:m.cur}
 function findCompany(v){v=(v||'').trim();const m=v.match(/\(([A-Za-z0-9]+)\)\s*$/);if(m){const x=STOCKS.find(y=>y.s===m[1].toUpperCase());if(x)return x}
 return STOCKS.find(x=>x.s===v.toUpperCase())||STOCKS.find(x=>x.n.toLowerCase()===v.toLowerCase())||STOCKS.find(x=>x.n.toLowerCase().startsWith(v.toLowerCase()))}
 function companyPicked(){const st=findCompany($('my-name').value);if(st)$('my-cur').value=st.p}
-function companySuggest(){const v=$('my-name').value.trim().toLowerCase(),box=$('company-suggest');
+function companySuggest(){const v=$('my-name').value.trim().toLowerCase(),box=$('company-suggest');const exact=STOCKS.find(x=>x.s.toLowerCase()===v);if(exact)$('my-cur').value=exact.p;
 if(!v||!LIVE){box.innerHTML='';return}
 let list=STOCKS.filter(x=>x.s.toLowerCase().startsWith(v)||x.n.toLowerCase().startsWith(v));
 list.sort((a,b)=>(b.s.toLowerCase()===v)-(a.s.toLowerCase()===v)||a.s.localeCompare(b.s));
