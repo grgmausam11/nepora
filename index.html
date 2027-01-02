@@ -140,6 +140,9 @@ input,select,button,canvas{max-width:100%}
 nav button{min-width:0}
 .row>*{min-width:0;overflow-wrap:break-word}
 .logo{overflow-wrap:break-word}
+
+/* Toast below status bar 2027-01-02 */
+.toast{top:calc(58px + env(safe-area-inset-top));width:max-content;max-width:calc(100vw - 32px);text-align:center;z-index:60;line-height:1.45}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
