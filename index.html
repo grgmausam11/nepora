@@ -127,6 +127,19 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 .divider:before,.divider:after{content:"";flex:1;height:1px;background:rgba(212,175,55,.25)}
 .authmain{height:52px;margin-top:10px}.demobtn{width:100%;background:none;color:#e9d28a;padding:13px;font-size:14px}
 .authnote{margin-top:8px;text-align:center}
+
+/* Mobile overflow fix 2027-01-02 */
+html,body{max-width:100%;overflow-x:hidden}
+.wrap{width:100%;overflow-x:clip}
+.card,.stock,.stat,details,.tabs,.grid,.row{max-width:100%}
+.tabs button{min-width:0;white-space:normal;overflow-wrap:break-word}
+.stock>*{min-width:0}.grow{min-width:0;overflow-wrap:break-word}
+.grid>*{min-width:0}
+.pill{max-width:100%;overflow-wrap:break-word}
+input,select,button,canvas{max-width:100%}
+nav button{min-width:0}
+.row>*{min-width:0;overflow-wrap:break-word}
+.logo{overflow-wrap:break-word}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
@@ -173,7 +186,7 @@ html[data-theme="light"] .acc-head{background:linear-gradient(160deg,#fffefa,#fb
 <input id="otpcode" inputmode="numeric" maxlength="6" placeholder="6-digit code from email" style="text-align:center;letter-spacing:.35em;font-size:20px">
 <button class="gold authmain" onclick="verifyOtp()">Verify code &amp; enter</button>
 <button class="demobtn" id="resendbtn" onclick="resendOtp()">Resend code</button></div>
-<p class="small authnote">Beta: account saved on this device only (cloud accounts coming). Educational analysis only. Not financial advice. Buy/sell through your own broker TMS / MeroShare.</p></div>
+<p class="small authnote">Your account is saved securely online. Your portfolio and practice data stay on this device for now — never enter your TMS / MeroShare password here. Educational analysis only. Not financial advice. Buy/sell through your own broker TMS / MeroShare.</p></div>
 <div style="text-align:center;margin-top:16px">
 <div class="langseg" role="group" aria-label="Language / भाषा">
 <button id="lang-en" onclick="setLang('en')">English</button><button id="lang-ne" onclick="setLang('ne')">नेपाली</button>
@@ -410,9 +423,9 @@ const secs=[...new Set(STOCKS.map(s=>s.sec))];$('sector').innerHTML='<option val
 render();renderHome();loadIpo();renderWatch();renderWish();renderMy();renderPaper();tickClock()}
 
 function toggleAcc(id){document.querySelectorAll('.acc').forEach(a=>{if(a.id!==id)a.classList.remove('open')});$(id).classList.toggle('open')}
-function renderMe(){const u=users()[session]||{};const pf=(state&&state.profile)||{};
+function renderMe(){const u=(user&&users()[user.email])||user||{};const pf=(state&&state.profile)||{};
  $('pname').textContent=u.name||'Investor';$('pname2').textContent=u.name||'Investor';
- $('pemail').textContent=session||'';$('pemail2').textContent=session||'';
+ $('pemail').textContent=(user&&user.email)||'';$('pemail2').textContent=(user&&user.email)||'';
  $('avatar').textContent=(u.name||'N').trim().charAt(0).toUpperCase();
  $('pf-phone').value=pf.phone||'';$('pf-city').value=pf.city||'';
  $('pf-type').value=pf.type||'Beginner';$('pf-risk').value=pf.risk||'Medium — balanced';
